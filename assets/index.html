@@ -14,6 +14,8 @@
       --line: #d9d4c8;
       --teal: #177d79;
       --teal-soft: #dceceb;
+      --audio: #9a4a00;
+      --audio-soft: #f5e4d0;
       --mustard: #dda82b;
       --red: #bd493d;
       --black: #202522;
@@ -352,6 +354,18 @@
       color: var(--teal);
       border-bottom-color: var(--teal);
       background: var(--teal-soft);
+    }
+    .word.has-audio {
+      color: var(--audio);
+      border-bottom-color: var(--audio);
+      font-weight: 650;
+    }
+    .word.has-audio rt { color: var(--audio); }
+    .word.has-audio:hover,
+    .word.has-audio:focus-visible {
+      color: var(--audio);
+      border-bottom-color: var(--audio);
+      background: var(--audio-soft);
     }
     .translation-preview { margin-top: 3px; color: var(--muted); font-size: 13px; }
     .sentence-list.translations-hidden .translation-preview {
@@ -1102,6 +1116,43 @@
       location.pathname.includes("/japanese-video-lesson-web/assets/") &&
       templateFilenames.has(currentFilename);
     const sentenceAudioBase = isTemplatePreview ? "./audio/sentences" : "./assets/audio/sentences";
+    const wordAudioBase = isTemplatePreview ? "./audio/words" : "./assets/audio/words";
+    const lesson3WordAudioKeys = [
+      "l3_konbini",
+      "l3_tonari",
+      "l3_kissaten",
+      "l3_tatemono",
+      "l3_hoteru",
+      "l3_manshon",
+      "l3_byouin",
+      "l3_honya",
+      "l3_biru",
+      "l3_nikai",
+      "l3_toukyou",
+      "l3_chizu",
+      "l3_sochira",
+      "l3_ikura",
+      "l3_500yen",
+      "l3_anou"
+    ];
+    lesson3WordAudioKeys.forEach(wordKey => {
+      words[wordKey].audio = `${wordAudioBase}/${wordKey}.mp3`;
+    });
+    const numberWordAudioIds = {
+      l7_ichi: "l7-1",
+      l7_ni: "l7-2",
+      l7_san: "l7-3",
+      l7_yon: "l7-4",
+      l7_go: "l7-5",
+      l7_roku: "l7-6",
+      l7_nana: "l7-7",
+      l7_hachi: "l7-8",
+      l7_kyuu: "l7-9",
+      l7_juu: "l7-10"
+    };
+    Object.entries(numberWordAudioIds).forEach(([wordKey, audioId]) => {
+      words[wordKey].audio = `${sentenceAudioBase}/${audioId}.mp3`;
+    });
     const S = (id, group, text, reading, romaji, meaning, parts, extra = {}) => ({
       id, group, text, reading, romaji, meaning, parts,
       audio: `${sentenceAudioBase}/${id}.mp3`,
@@ -1145,7 +1196,8 @@
       : speaker;
     const renderParts = parts => parts.map(part => {
       if (part.text) return part.text;
-      return `<button class="word" data-word='${encodeURIComponent(JSON.stringify(part.word))}'>${renderWordText(part.word)}</button>${part.suffix || ""}`;
+      const hasAudio = Boolean(part.word.audio);
+      return `<button class="word${hasAudio ? " has-audio" : ""}"${hasAudio ? ' title="点击发音"' : ""} data-word='${encodeURIComponent(JSON.stringify(part.word))}'>${renderWordText(part.word)}</button>${part.suffix || ""}`;
     }).join("");
 
     const lesson2Sentences = [
@@ -1609,7 +1661,11 @@
         card.querySelectorAll(".word").forEach(button => {
           button.addEventListener("click", event => {
             event.stopPropagation();
-            showWord(JSON.parse(decodeURIComponent(button.dataset.word)));
+            const word = JSON.parse(decodeURIComponent(button.dataset.word));
+            showWord(word);
+            if (word.audio) {
+              speak(word.text, word.audio);
+            }
           });
         });
         card.querySelector(".sentence-index").addEventListener("click", event => {
