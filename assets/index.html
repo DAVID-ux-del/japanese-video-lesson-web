@@ -1,0 +1,1788 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日语互动学习 · 第一课至第六课</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --paper: #f6f1e5;
+      --surface: #fffdf8;
+      --ink: #232521;
+      --muted: #6e7169;
+      --line: #d9d4c8;
+      --teal: #177d79;
+      --teal-soft: #dceceb;
+      --mustard: #dda82b;
+      --red: #bd493d;
+      --black: #202522;
+      --shadow: 0 12px 36px rgba(44, 40, 31, .10);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans GB",
+        "PingFang SC", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+      letter-spacing: 0;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr) 340px;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 20px;
+      overflow-y: auto;
+      color: #fff;
+      background: var(--black);
+      border-right: 1px solid #343a36;
+    }
+    .lesson-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 44px);
+      gap: 7px;
+      padding-right: 34px;
+    }
+    .lesson-button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid #39413c;
+      background: transparent;
+      color: #dfe4e0;
+      cursor: pointer;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .lesson-button:hover { background: #2b312d; }
+    .lesson-button.active {
+      border-color: var(--mustard);
+      background: #313732;
+      color: #fff;
+    }
+    .nav-label {
+      margin: 24px 8px 10px;
+      color: #858e88;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .nav-list { display: grid; gap: 7px; }
+    .nav-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #dfe4e0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .nav-button:hover { background: #2b312d; }
+    .nav-button.active {
+      border-color: #56635d;
+      background: #f8f4e9;
+      color: var(--black);
+    }
+    .nav-count {
+      min-width: 26px;
+      text-align: right;
+      color: #87918b;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+    .nav-button.active .nav-count { color: var(--teal); }
+
+    main { min-width: 0; padding: 34px 38px 70px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      margin-bottom: 6px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Yu Mincho", "Songti SC", serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.08;
+    }
+    h1 ruby { ruby-position: over; }
+    h1 rt { color: var(--muted); font-size: 10px; }
+    .pin-window-button {
+      position: absolute;
+      top: 12px;
+      right: 10px;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid #56635d;
+      background: transparent;
+      color: #dfe4e0;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .pin-window-button:hover,
+    .pin-window-button:focus-visible {
+      outline: none;
+      border-color: var(--mustard);
+      background: #313732;
+      color: #fff;
+    }
+    .pin-window-button:disabled {
+      border-color: var(--line);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    .media-band {
+      display: grid;
+      grid-template-columns: minmax(250px, .9fr) minmax(260px, 1.1fr);
+      gap: 0;
+      margin-bottom: 34px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .video-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #111;
+    }
+    video { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .lesson-intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 28px;
+      border-left: 1px solid var(--line);
+    }
+    .intro-kicker {
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .intro-title {
+      margin: 8px 0 9px;
+      font-family: "Yu Mincho", "Songti SC", serif;
+      font-size: 25px;
+      font-weight: 700;
+    }
+    .intro-copy { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .chapter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .chapter-button {
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      background: transparent;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .chapter-button:hover { border-color: var(--teal); color: var(--teal); }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    .section-desc { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .study-settings {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 30px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .toggle-switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex: 0 0 42px;
+      padding: 0;
+      border: 1px solid #a9afa9;
+      border-radius: 999px;
+      background: #c8cdc9;
+      cursor: pointer;
+      transition: background .16s ease, border-color .16s ease;
+    }
+    .toggle-switch::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .22);
+      transition: transform .16s ease;
+    }
+    .toggle-switch[aria-checked="true"] {
+      border-color: var(--teal);
+      background: var(--teal);
+    }
+    .toggle-switch[aria-checked="true"]::before { transform: translateX(18px); }
+    .toggle-switch:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .sentence-list { display: grid; gap: 10px; }
+    .sentence-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      min-height: 84px;
+      padding: 14px 14px 14px 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+    }
+    .sentence-card:hover {
+      z-index: 1;
+      border-color: #98b9b6;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(44, 40, 31, .08);
+    }
+    .sentence-card.selected { border-color: var(--teal); box-shadow: 4px 0 0 var(--teal) inset; }
+    .sentence-index {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: transparent;
+      cursor: pointer;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sentence-index:hover,
+    .sentence-index:focus-visible {
+      outline: none;
+      border-color: var(--teal);
+      background: var(--teal);
+      color: #fff;
+    }
+    .speaker {
+      margin-bottom: 4px;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .japanese {
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 21px;
+      line-height: 2.05;
+    }
+    .sentence-card[data-id="l7-sequence"] .japanese {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+    ruby {
+      ruby-position: over;
+      ruby-align: center;
+    }
+    rt {
+      color: var(--teal);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Yu Gothic", sans-serif;
+      font-size: .48em;
+      font-weight: 650;
+      line-height: 1;
+    }
+    .word {
+      display: inline;
+      padding: 2px 1px;
+      border: 0;
+      border-bottom: 1px dotted #9a9e96;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+    }
+    .word:hover, .word:focus-visible {
+      outline: none;
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .translation-preview { margin-top: 3px; color: var(--muted); font-size: 13px; }
+    .sentence-list.translations-hidden .translation-preview {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .empty-state {
+      padding: 40px 20px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .detail-panel {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 26px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-left: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .detail-label {
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .detail-type {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 8px;
+      color: var(--red);
+      border: 1px solid #e2b7b0;
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .detail-jp {
+      margin: 18px 0 10px;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .detail-reading {
+      color: var(--teal);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .detail-romaji { margin-top: 4px; color: var(--muted); font-size: 13px; font-style: italic; }
+    .meaning-block {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .meaning-title { color: var(--muted); font-size: 11px; font-weight: 800; }
+    .detail-meaning { margin-top: 8px; font-size: 17px; line-height: 1.65; }
+    .note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--mustard);
+      background: #fbf5df;
+      color: #5a5546;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .word-note-editor {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .word-note-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .word-note-title {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .word-note-status {
+      min-height: 17px;
+      color: var(--teal);
+      font-size: 11px;
+    }
+    .word-note-input {
+      display: block;
+      width: 100%;
+      min-height: 108px;
+      margin-top: 9px;
+      padding: 11px 12px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      outline: none;
+      background: #fffefa;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .word-note-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px var(--teal-soft);
+    }
+    .word-note-input::placeholder { color: #9a9e96; }
+    .detail-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .speak-button, .close-detail {
+      height: 42px;
+      border: 1px solid var(--black);
+      background: var(--black);
+      color: #fff;
+      cursor: pointer;
+    }
+    .close-detail {
+      display: none;
+      width: 42px;
+      color: var(--ink);
+      border-color: var(--line);
+      background: transparent;
+    }
+    .panel-placeholder {
+      display: grid;
+      min-height: calc(100vh - 80px);
+      align-content: center;
+      color: var(--muted);
+      text-align: center;
+    }
+    .placeholder-mark {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border: 1px solid var(--line);
+      color: var(--teal);
+      font-family: serif;
+      font-size: 26px;
+    }
+    .detail-backdrop { display: none; }
+
+    @media (max-width: 1120px) {
+      .app-shell { grid-template-columns: 210px minmax(0, 1fr); }
+      .detail-backdrop {
+        position: fixed;
+        z-index: 19;
+        inset: 0;
+        display: block;
+        padding: 0;
+        border: 0;
+        background: rgba(32, 37, 34, .18);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .22s ease;
+      }
+      .detail-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .detail-panel {
+        position: fixed;
+        z-index: 20;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 210px;
+        height: auto;
+        max-height: 72vh;
+        padding: 24px;
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -12px 36px rgba(44, 40, 31, .16);
+        transform: translateY(105%);
+        transition: transform .22s ease;
+      }
+      .detail-panel.open { transform: translateY(0); }
+      .close-detail { display: block; }
+      .panel-placeholder { display: none; }
+      .detail-jp { font-size: 25px; }
+    }
+
+    @media (min-width: 761px) and (max-width: 1120px) {
+      .pin-window-button {
+        top: 4px;
+        right: 4px;
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app-shell { display: block; }
+      .sidebar {
+        position: relative;
+        height: auto;
+        padding: 16px;
+        overflow: visible;
+      }
+      .nav-label { display: none; }
+      .lesson-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 44px);
+        gap: 7px;
+        margin-bottom: 8px;
+      }
+      .lesson-button {
+        width: 44px;
+        height: 44px;
+      }
+      .nav-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .nav-button {
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding: 8px;
+        gap: 4px;
+        white-space: nowrap;
+      }
+      .nav-count { min-width: 0; margin-left: 0; }
+      main { padding: 24px 16px 100px; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .media-band { display: block; }
+      .lesson-intro { border-top: 1px solid var(--line); border-left: 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .sentence-card {
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 8px;
+        padding: 12px 10px;
+      }
+      .sentence-index { width: 30px; height: 30px; }
+      .japanese { font-size: 18px; }
+      .detail-panel {
+        left: 0;
+        max-height: min(66dvh, 520px);
+        padding: 18px 16px 16px;
+      }
+      .detail-jp {
+        margin: 14px 34px 8px 0;
+        font-size: clamp(21px, 6vw, 25px);
+        line-height: 1.35;
+      }
+      .detail-reading {
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .detail-romaji { font-size: 12px; }
+      .meaning-block {
+        margin-top: 16px;
+        padding-top: 14px;
+      }
+      .detail-meaning {
+        margin-top: 6px;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .detail-actions {
+        grid-template-columns: 1fr;
+        margin-top: 16px;
+      }
+      .close-detail {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 34px;
+        height: 34px;
+        background: var(--surface);
+      }
+      .speak-button {
+        position: sticky;
+        bottom: 0;
+      }
+    }
+
+    @media (max-height: 680px) and (min-width: 761px) {
+      .sidebar { padding-block: 16px; }
+      .nav-label { margin-top: 14px; }
+      .nav-button { min-height: 38px; padding-block: 7px; }
+      main { padding-top: 22px; }
+      .detail-panel { padding-block: 20px; }
+    }
+
+    @media (max-height: 560px) and (max-width: 760px) {
+      .detail-panel { max-height: 62dvh; }
+      .detail-type { margin-top: 8px; }
+      .detail-jp { margin-top: 10px; }
+    }
+
+    @media (max-width: 380px) {
+      .nav-button {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+        padding: 5px 4px;
+      }
+      .nav-count { font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="pin-window-button" id="pinWindow" type="button" title="打开置顶窗口" aria-label="打开置顶窗口">↗</button>
+      <div class="nav-label">选择课程</div>
+      <nav class="lesson-list" id="lessonList" aria-label="课程选择"></nav>
+      <div class="nav-label">课程内容</div>
+      <nav class="nav-list" id="navList" aria-label="课程章节"></nav>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <div class="eyebrow" id="eyebrow">第 1 课 · 判断句与自我介绍</div>
+          <h1 id="lessonTitle"><ruby><rb>李</rb><rt>り</rt></ruby>さんは<ruby><rb>中国人</rb><rt>ちゅうごくじん</rt></ruby>です</h1>
+        </div>
+      </header>
+
+      <section>
+        <div class="section-heading">
+          <div>
+            <h2 id="sectionTitle">核心句型</h2>
+            <p class="section-desc" id="sectionDesc"></p>
+          </div>
+          <div class="study-settings" aria-label="学习设置">
+            <div class="setting-row">
+              <span>显示翻译</span>
+              <button class="toggle-switch" id="translationToggle" type="button" role="switch" aria-checked="true" aria-label="显示翻译"></button>
+            </div>
+            <div class="setting-row">
+              <span>洗脑模式</span>
+              <button class="toggle-switch" id="brainwashToggle" type="button" role="switch" aria-checked="false" aria-label="洗脑模式，连续播放五遍"></button>
+            </div>
+          </div>
+        </div>
+        <div class="sentence-list" id="sentenceList"></div>
+      </section>
+    </main>
+
+    <button class="detail-backdrop" id="detailBackdrop" type="button" aria-label="关闭详情"></button>
+    <aside class="detail-panel" id="detailPanel" aria-live="polite">
+      <div class="panel-placeholder" id="panelPlaceholder">
+        <div>
+          <div class="placeholder-mark">あ</div>
+          <div>点击一句话或一个单词</div>
+          <div style="margin-top:6px;font-size:12px;">这里会显示读音和意思</div>
+        </div>
+      </div>
+      <div id="detailContent" hidden>
+        <div class="detail-label">读音与释义</div>
+        <div class="detail-type" id="detailType"></div>
+        <div class="detail-jp" id="detailJp"></div>
+        <div class="detail-reading" id="detailReading"></div>
+        <div class="detail-romaji" id="detailRomaji"></div>
+        <div class="meaning-block">
+          <div class="meaning-title">中文意思</div>
+          <div class="detail-meaning" id="detailMeaning"></div>
+        </div>
+        <div class="note" id="detailNote" hidden></div>
+        <div class="word-note-editor" id="wordNoteEditor" hidden>
+          <div class="word-note-heading">
+            <label class="word-note-title" for="wordNoteInput">我的笔记</label>
+            <span class="word-note-status" id="wordNoteStatus" aria-live="polite"></span>
+          </div>
+          <textarea
+            class="word-note-input"
+            id="wordNoteInput"
+            maxlength="1000"
+            placeholder="输入你对这个词的备注…"
+          ></textarea>
+        </div>
+        <div class="detail-actions">
+          <button class="speak-button" id="speakDetail">▶ 原声朗读</button>
+          <button class="close-detail" id="closeDetail" aria-label="关闭详情">×</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const W = (text, reading, romaji, meaning, note = "") => ({ text, reading, romaji, meaning, note });
+    const words = {
+      korewa: W("これは", "これは", "kore wa", "这个是……", "「これ」指靠近说话人的事物；助词「は」在这里读 wa。"),
+      hon: W("本", "ほん", "hon", "书；书本"),
+      desu: W("です", "です", "desu", "是；为", "礼貌体判断助动词，句末使用。"),
+      sorewa: W("それは", "それは", "sore wa", "那个是……", "「それ」指靠近听话人的事物。"),
+      nan: W("何", "なん", "nan", "什么", "在「です」前通常读「なん」。"),
+      arewa: W("あれは", "あれは", "are wa", "那个是……", "「あれ」指离说话人和听话人都较远的事物。"),
+      dare: W("だれ", "だれ", "dare", "谁"),
+      no: W("の", "の", "no", "的；表示所属"),
+      kasa: W("傘", "かさ", "kasa", "伞"),
+      kono: W("この", "この", "kono", "这个……", "必须接名词，如「このカメラ」。"),
+      camera: W("カメラ", "かめら", "kamera", "照相机；相机"),
+      smith: W("スミスさん", "すみすさん", "Sumisu-san", "史密斯先生/女士"),
+      tv: W("テレビ", "てれび", "terebi", "电视；电视机"),
+      question: W("ですか", "ですか", "desu ka", "是……吗？", "句末「か」表示疑问。"),
+      iie: W("いいえ", "いいえ", "iie", "不；不是"),
+      sorewa2: W("それは", "それは", "sore wa", "那个"),
+      tvdewa: W("テレビではありません", "てれびではありません", "terebi dewa arimasen", "不是电视", "「ではありません」是「です」的礼貌否定形式。"),
+      pc: W("パソコン", "ぱそこん", "pasokon", "电脑；个人计算机"),
+      sore: W("それは", "それは", "sore wa", "那个"),
+      nihongo: W("日本語", "にほんご", "nihongo", "日语"),
+      mori: W("森さん", "もりさん", "Mori-san", "森先生/女士"),
+      bag: W("かばん", "かばん", "kaban", "包；书包"),
+      dore: W("どれ", "どれ", "dore", "哪一个", "用于从多个事物中选择。"),
+      ano: W("あの", "あの", "ano", "那个……", "接名词，指离双方都远的事物。"),
+      sono: W("その", "その", "sono", "那个……", "接名词，指靠近听话人的事物。"),
+      note: W("ノート", "のーと", "nōto", "笔记本"),
+      watashi: W("わたし", "わたし", "watashi", "我"),
+      li: W("李さん", "りさん", "Ri-san", "小李；李先生/女士"),
+      kore: W("これ", "これ", "kore", "这个"),
+      kazoku: W("家族", "かぞく", "kazoku", "家人；家庭"),
+      shashin: W("写真", "しゃしん", "shashin", "照片"),
+      konokata: W("この方", "このかた", "kono kata", "这位", "「方」是「人」的礼貌说法。"),
+      donata: W("どなた", "どなた", "donata", "哪位；谁", "比「だれ」更礼貌。"),
+      haha: W("母", "はは", "haha", "（自己的）母亲"),
+      okaasan: W("お母さん", "おかあさん", "okāsan", "母亲；令堂", "称呼对方母亲，或直接称呼自己的母亲时使用。"),
+      oikutsu: W("おいくつ", "おいくつ", "oikutsu", "多大年纪", "礼貌询问年龄。"),
+      gojuuni: W("52歳", "ごじゅうにさい", "gojūni-sai", "52 岁"),
+      ono: W("小野さん", "おのさん", "Ono-san", "小野先生/女士"),
+      douzo: W("これ、どうぞ", "これ、どうぞ", "kore, dōzo", "这个，请收下"),
+      e: W("えっ", "えっ", "e", "咦；啊？", "表示意外或没听清。"),
+      omiyage: W("お土産", "おみやげ", "omiyage", "土特产；伴手礼；礼物"),
+      waa: W("わあ", "わあ", "wā", "哇", "表示惊喜或赞叹。"),
+      silk: W("シルク", "しるく", "shiruku", "丝绸"),
+      handkerchief: W("ハンカチ", "はんかち", "hankachi", "手帕"),
+      ee: W("ええ", "ええ", "ē", "是；嗯"),
+      swatow: W("スワトウ", "すわとう", "Suwatō", "汕头（Swatow）"),
+      china: W("中国", "ちゅうごく", "Chūgoku", "中国"),
+      meisan: W("名産品", "めいさんひん", "meisanhin", "名产；特产"),
+      thanks: W("どうもありがとうございます", "どうもありがとうございます", "dōmo arigatō gozaimasu", "非常感谢"),
+      l1_li: W("李さん", "りさん", "Ri-san", "小李；李先生/女士"),
+      l1_li_plain: W("李", "り", "Ri", "李"),
+      l1_wa: W("は", "は", "wa", "主题助词（读作 wa）"),
+      l1_chuugokujin: W("中国人", "ちゅうごくじん", "Chūgokujin", "中国人"),
+      l1_desu: W("です", "です", "desu", "是；为", "礼貌体判断助动词。"),
+      l1_mori: W("森さん", "もりさん", "Mori-san", "森先生/女士"),
+      l1_mori_plain: W("森", "もり", "Mori", "森"),
+      l1_gakusei: W("学生", "がくせい", "gakusei", "学生"),
+      l1_dewaarimasen: W("ではありません", "ではありません", "dewa arimasen", "不是", "「です」的礼貌否定形式。"),
+      l1_nihonjin: W("日本人", "にほんじん", "Nihonjin", "日本人"),
+      l1_desuka: W("ですか", "ですか", "desu ka", "是……吗？", "句末「か」表示疑问。"),
+      l1_jc: W("JC企画", "じぇーしーきかく", "Jēshī Kikaku", "JC策划公司"),
+      l1_no: W("の", "の", "no", "的；表示所属"),
+      l1_shain: W("社員", "しゃいん", "公司职员"),
+      l1_watashi: W("わたし", "わたし", "watashi", "我"),
+      l1_ono: W("小野さん", "おのさん", "Ono-san", "小野先生/女士"),
+      l1_ono_plain: W("小野", "おの", "Ono", "小野"),
+      l1_hai: W("はい", "はい", "hai", "是；对"),
+      l1_soudesu: W("そうです", "そうです", "sō desu", "是的；没错"),
+      l1_iie: W("いいえ", "いいえ", "iie", "不；不是"),
+      l1_kaishain: W("会社員", "かいしゃいん", "kaishain", "公司职员"),
+      l1_yoshida: W("吉田さん", "よしださん", "Yoshida-san", "吉田先生/女士"),
+      l1_yoshida_plain: W("吉田", "よしだ", "Yoshida", "吉田"),
+      l1_chigaimasu: W("ちがいます", "ちがいます", "chigaimasu", "不是；不对"),
+      l1_ri_shuurei: W("李秀麗さん", "りしゅうれいさん", "Ri Shūrei-san", "李秀丽"),
+      l1_ri_shuurei_plain: W("李秀麗", "りしゅうれい", "Ri Shūrei", "李秀丽"),
+      l1_hajimemashite: W("はじめまして", "はじめまして", "hajimemashite", "初次见面"),
+      l1_douzo: W("どうぞよろしくお願いします", "どうぞよろしくおねがいします", "dōzo yoroshiku onegai shimasu", "请多关照"),
+      l1_yoroshiku_onegai: W("よろしくお願いします", "よろしくおねがいします", "yoroshiku onegai shimasu", "请多关照"),
+      l1_ono_midori: W("小野緑", "おのみどり", "Ono Midori", "小野绿"),
+      l1_konnichiwa: W("こんにちは", "こんにちは", "konnichiwa", "你好"),
+      l1_jaarimasen: W("じゃありません", "じゃありません", "ja arimasen", "不是", "「ではありません」的口语形式。"),
+      l1_a: W("あっ", "あっ", "a", "啊", "表示突然意识到或认出。"),
+      l1_sumimasen: W("どうもすみません", "どうもすみません", "dōmo sumimasen", "实在对不起"),
+      l1_yoroshiku: W("どうぞよろしく", "どうぞよろしく", "dōzo yoroshiku", "请多关照"),
+      l1_kochira: W("こちらこそ", "こちらこそ", "kochira koso", "我才要请您……；彼此彼此"),
+      l7_ichi: W("一", "いち", "ichi", "一；数字 1"),
+      l7_ni: W("二", "に", "ni", "二；数字 2"),
+      l7_san: W("三", "さん", "san", "三；数字 3"),
+      l7_yon: W("四", "よん", "yon", "四；数字 4", "数数时通常读「よん」。"),
+      l7_go: W("五", "ご", "go", "五；数字 5"),
+      l7_roku: W("六", "ろく", "roku", "六；数字 6"),
+      l7_nana: W("七", "なな", "nana", "七；数字 7", "数数时通常读「なな」。"),
+      l7_hachi: W("八", "はち", "hachi", "八；数字 8"),
+      l7_kyuu: W("九", "きゅう", "kyū", "九；数字 9", "数数时通常读「きゅう」。"),
+      l7_juu: W("十", "じゅう", "jū", "十；数字 10")
+    };
+    Object.assign(words, {
+      l3_depaato: W("デパート", "でぱーと", "depāto", "百货商店"),
+      l3_shokudou: W("食堂", "しょくどう", "shokudō", "食堂；餐厅"),
+      l3_nanakai: W("7階", "ななかい", "nanakai", "七楼"),
+      l3_asoko: W("あそこ", "あそこ", "asoko", "那里"),
+      l3_biru: W("ビル", "びる", "biru", "大楼；建筑物"),
+      l3_kabanuriba: W("かばん売り場", "かばんうりば", "kaban uriba", "箱包柜台"),
+      l3_ikkai: W("1階", "いっかい", "ikkai", "一楼"),
+      l3_nikai: W("2階", "にかい", "nikai", "二楼"),
+      l3_toire: W("トイレ", "といれ", "toire", "洗手间"),
+      l3_doko: W("どこ", "どこ", "doko", "哪里"),
+      l3_achira: W("あちら", "あちら", "achira", "那边；那里（礼貌）"),
+      l3_yuubinkyoku: W("郵便局", "ゆうびんきょく", "yūbinkyoku", "邮局"),
+      l3_ginkou: W("銀行", "ぎんこう", "ginkō", "银行"),
+      l3_ikura: W("いくら", "いくら", "ikura", "多少钱"),
+      l3_5800yen: W("5,800円", "ごせんはっぴゃくえん", "gosen happyaku-en", "5800 日元"),
+      l3_konbini: W("コンビニ", "こんびに", "konbini", "便利店"),
+      l3_tonari: W("隣", "となり", "tonari", "旁边；隔壁"),
+      l3_kissaten: W("喫茶店", "きっさてん", "kissaten", "咖啡馆；茶馆"),
+      l3_tatemono: W("建物", "たてもの", "tatemono", "建筑物"),
+      l3_hoteru: W("ホテル", "ほてる", "hoteru", "酒店"),
+      l3_manshon: W("マンション", "まんしょん", "manshon", "公寓楼"),
+      l3_nan: W("何", "なん", "nan", "什么"),
+      l3_byouin: W("病院", "びょういん", "byōin", "医院"),
+      l3_honya: W("本屋", "ほんや", "honya", "书店"),
+      l3_soko: W("そこ", "そこ", "soko", "那里"),
+      l3_anou: W("あのう", "あのう", "anō", "请问；那个……"),
+      l3_toukyou: W("東京", "とうきょう", "Tōkyō", "东京"),
+      l3_chizu: W("地図", "ちず", "chizu", "地图"),
+      l3_sochira: W("そちら", "そちら", "sochira", "那边；您那边"),
+      l3_500yen: W("500円", "ごひゃくえん", "gohyaku-en", "500 日元"),
+
+      l4_heya: W("部屋", "へや", "heya", "房间"),
+      l4_tsukue: W("机", "つくえ", "tsukue", "桌子；书桌"),
+      l4_isu: W("椅子", "いす", "isu", "椅子"),
+      l4_arimasu: W("あります", "あります", "arimasu", "有；在（无生命物）"),
+      l4_ue: W("上", "うえ", "ue", "上面"),
+      l4_neko: W("猫", "ねこ", "neko", "猫"),
+      l4_imasu: W("います", "います", "imasu", "有；在（人或动物）"),
+      l4_baiten: W("売店", "ばいてん", "baiten", "小卖部；售货亭"),
+      l4_eki: W("駅", "えき", "eki", "车站"),
+      l4_soto: W("外", "そと", "soto", "外面"),
+      l4_yoshida: W("吉田さん", "よしださん", "Yoshida-san", "吉田先生/女士"),
+      l4_niwa: W("庭", "にわ", "niwa", "院子"),
+      l4_sono: W("その", "その", "sono", "那个……"),
+      l4_hako: W("箱", "はこ", "hako", "箱子"),
+      l4_naka: W("中", "なか", "naka", "里面"),
+      l4_nani: W("何", "なに", "nani", "什么"),
+      l4_tokei: W("時計", "とけい", "tokei", "钟表；手表"),
+      l4_megane: W("メガネ", "めがね", "megane", "眼镜"),
+      l4_dare: W("だれ", "だれ", "dare", "谁"),
+      l4_daremo: W("だれも", "だれも", "dare mo", "谁也……"),
+      l4_ono: W("小野さん", "おのさん", "Ono-san", "小野先生/女士"),
+      l4_ie: W("家", "いえ", "ie", "家；住宅"),
+      l4_yokohama: W("横浜", "よこはま", "Yokohama", "横滨"),
+      l4_inu: W("犬", "いぬ", "inu", "狗"),
+      l4_kaisha: W("会社", "かいしゃ", "kaisha", "公司"),
+      l4_chikaku: W("近く", "ちかく", "chikaku", "附近"),
+      l4_jr: W("JR", "じぇーあーる", "Jēāru", "日本铁路（JR）"),
+      l4_chikatetsu: W("地下鉄", "ちかてつ", "chikatetsu", "地铁"),
+      l4_ee: W("ええ", "ええ", "ē", "是的；嗯"),
+      l4_soudesu: W("そうです", "そうです", "sō desu", "是的；没错"),
+      l4_dochira: W("どちら", "どちら", "dochira", "哪里；哪边（礼貌）"),
+      l4_hitorigurashi: W("一人暮らし", "ひとりぐらし", "hitori-gurashi", "独居；一个人生活"),
+      l4_ryoushin: W("両親", "りょうしん", "ryōshin", "父母；双亲"),
+      l4_nagoya: W("名古屋", "なごや", "Nagoya", "名古屋"),
+      l4_kyoudai: W("兄弟", "きょうだい", "kyōdai", "兄弟姐妹"),
+      l4_oosaka: W("大阪", "おおさか", "Ōsaka", "大阪"),
+      l4_imouto: W("妹", "いもうと", "imōto", "妹妹"),
+
+      l5_ima: W("今", "いま", "ima", "现在"),
+      l5_ji: W("時", "じ", "ji", "点钟；时"),
+      l5_oki: W("起", "お", "o", "起床"),
+      l5_senshuu: W("先週", "せんしゅう", "senshū", "上周"),
+      l5_yasumi: W("休", "やす", "yasu", "休息；休假"),
+      l5_kinou: W("昨日", "きのう", "kinō", "昨天"),
+      l5_hataraki: W("働", "はたら", "hatara", "工作"),
+      l5_mainichi: W("毎日", "まいにち", "mainichi", "每天"),
+      l5_nanji: W("何時", "なんじ", "nanji", "几点"),
+      l5_ne: W("寝", "ね", "ne", "睡觉"),
+      l5_fun: W("分", "ふん", "fun", "分钟"),
+      l5_kara: W("から", "から", "kara", "从……开始"),
+      l5_made: W("まで", "まで", "made", "到……为止"),
+      l5_shiken: W("試験", "しけん", "shiken", "考试"),
+      l5_itsu: W("いつ", "いつ", "itsu", "什么时候"),
+      l5_hajimari: W("始", "はじ", "haji", "开始"),
+      l5_raishuu: W("来週", "らいしゅう", "raishū", "下周"),
+      l5_mokuyoubi: W("木曜日", "もくようび", "mokuyōbi", "星期四"),
+      l5_asatte: W("あさって", "あさって", "asatte", "后天"),
+      l5_yoru: W("夜", "よる", "yoru", "夜晚"),
+      l5_kangeikai: W("歓迎会", "かんげいかい", "kangeikai", "欢迎会"),
+      l5_morikun: W("森君", "もりくん", "Mori-kun", "小森；森君"),
+      l5_ohayou: W("おはよう", "おはよう", "ohayō", "早上好"),
+      l5_chikoku: W("遅刻", "ちこく", "chikoku", "迟到"),
+      l5_sumimasen: W("すみません", "すみません", "sumimasen", "对不起"),
+      l5_kachou: W("課長", "かちょう", "kachō", "科长"),
+      l5_kesa: W("今朝", "けさ", "kesa", "今天早晨"),
+      l5_maiasa: W("毎朝", "まいあさ", "maiasa", "每天早晨"),
+      l5_itsumo: W("いつも", "いつも", "itsumo", "总是；平时"),
+      l5_goro: W("ごろ", "ごろ", "goro", "大约；左右"),
+      l5_pekinshisha: W("北京支社", "ぺきんししゃ", "Pekin shisha", "北京分公司"),
+      l5_gozen: W("午前", "ごぜん", "gozen", "上午"),
+      l5_gogo: W("午後", "ごご", "gogo", "下午"),
+      l5_doyoubi: W("土曜日", "どようび", "doyōbi", "星期六"),
+      l5_nichiyoubi: W("日曜日", "にちようび", "nichiyōbi", "星期日"),
+      l5_okimasu: W("起きます", "おきます", "okimasu", "起床"),
+      l5_okimashita: W("起きました", "おきました", "okimashita", "起床了"),
+      l5_yasumimashita: W("休みました", "やすみました", "yasumimashita", "休息了；休假了"),
+      l5_yasumimasendeshita: W("休みませんでした", "やすみませんでした", "yasumimasen deshita", "没有休息；没有请假"),
+      l5_yasumi_desu: W("休みです", "やすみです", "yasumi desu", "休息；放假"),
+      l5_hatarakimasu: W("働きます", "はたらきます", "hatarakimasu", "工作"),
+      l5_hatarakimashita: W("働きました", "はたらきました", "hatarakimashita", "工作了"),
+      l5_hatarakimasen: W("働きません", "はたらきません", "hatarakimasen", "不工作"),
+      l5_hatarakimasendeshita: W("働きませんでした", "はたらきませんでした", "hatarakimasen deshita", "没有工作"),
+      l5_nemasu: W("寝ます", "ねます", "nemasu", "睡觉"),
+      l5_hajimarimasu: W("始まります", "はじまります", "hajimarimasu", "开始"),
+
+      l6_yoshida: W("吉田さん", "よしださん", "Yoshida-san", "吉田先生/女士"),
+      l6_raigetsu: W("来月", "らいげつ", "raigetsu", "下个月"),
+      l6_chuugoku: W("中国", "ちゅうごく", "Chūgoku", "中国"),
+      l6_iki: W("行", "い", "i", "去"),
+      l6_sengetsu: W("先月", "せんげつ", "sengetsu", "上个月"),
+      l6_pekin: W("北京", "ぺきん", "Pekin", "北京"),
+      l6_ki: W("来", "き", "ki", "来"),
+      l6_tomodachi: W("友達", "ともだち", "tomodachi", "朋友"),
+      l6_kaeri: W("帰", "かえ", "kae", "回去；回来"),
+      l6_toukyou: W("東京", "とうきょう", "Tōkyō", "东京"),
+      l6_hiroshima: W("広島", "ひろしま", "Hiroshima", "广岛"),
+      l6_shinkansen: W("新幹線", "しんかんせん", "shinkansen", "新干线"),
+      l6_amerika: W("アメリカ", "あめりか", "Amerika", "美国"),
+      l6_juugatsu: W("10月", "じゅうがつ", "jūgatsu", "十月"),
+      l6_eki: W("駅", "えき", "eki", "车站"),
+      l6_nande: W("何で", "なんで", "nan de", "用什么方式；为什么"),
+      l6_jitensha: W("自転車", "じてんしゃ", "jitensha", "自行车"),
+      l6_dare: W("だれ", "だれ", "dare", "谁"),
+      l6_bijutsukan: W("美術館", "びじゅつかん", "bijutsukan", "美术馆"),
+      l6_oosaka: W("大阪", "おおさか", "Ōsaka", "大阪"),
+      l6_shanhai: W("上海", "しゃんはい", "Shanhai", "上海"),
+      l6_hikouki: W("飛行機", "ひこうき", "hikōki", "飞机"),
+      l6_ferii: W("フェリー", "ふぇりー", "ferī", "渡轮"),
+      l6_kinou: W("昨日", "きのう", "kinō", "昨天"),
+      l6_apaato: W("アパート", "あぱーと", "apāto", "公寓；住宅"),
+      l6_eeto: W("ええと", "ええと", "ēto", "嗯……；让我想想"),
+      l6_tashika: W("たしか", "たしか", "tashika", "大概；我记得"),
+      l6_11jihan: W("11時半", "じゅういちじはん", "jūichi-ji han", "十一点半"),
+      l6_takushii: W("タクシー", "たくしー", "takushī", "出租车"),
+      l6_densha: W("電車", "でんしゃ", "densha", "电车"),
+      l6_shibuya: W("渋谷", "しぶや", "Shibuya", "涩谷"),
+      l6_arui: W("歩", "ある", "aru", "步行"),
+      l6_uchi: W("うち", "うち", "uchi", "家"),
+      l6_yuube: W("ゆうべ", "ゆうべ", "yūbe", "昨晚"),
+      l6_massugu: W("まっすぐ", "まっすぐ", "massugu", "径直；直接"),
+      l6_kachou: W("課長", "かちょう", "kachō", "科长"),
+      l6_issho: W("いっしょ", "いっしょ", "issho", "一起"),
+      l6_ginza: W("銀座", "ぎんざ", "Ginza", "银座"),
+      l6_yonaka: W("夜中", "よなか", "yonaka", "半夜；深夜"),
+      l6_otsukaresama: W("お疲れ様でした", "おつかれさまでした", "otsukaresama deshita", "辛苦了"),
+      l6_ikimasu: W("行きます", "いきます", "ikimasu", "去"),
+      l6_ikimashita: W("行きました", "いきました", "ikimashita", "去了"),
+      l6_kimashita: W("来ました", "きました", "kimashita", "来了"),
+      l6_kaerimashita: W("帰りました", "かえりました", "kaerimashita", "回去了；回来了"),
+      l6_aruite: W("歩いて", "あるいて", "aruite", "步行；走着")
+    });
+    const mixedRubyParts = {
+      mori: [{ text: "森", reading: "もり" }, { text: "さん" }],
+      li: [{ text: "李", reading: "り" }, { text: "さん" }],
+      konokata: [{ text: "この" }, { text: "方", reading: "かた" }],
+      okaasan: [{ text: "お" }, { text: "母", reading: "かあ" }, { text: "さん" }],
+      gojuuni: [{ text: "52" }, { text: "歳", reading: "さい" }],
+      ono: [{ text: "小野", reading: "おの" }, { text: "さん" }],
+      omiyage: [{ text: "お" }, { text: "土産", reading: "みやげ" }],
+      smith: [{ text: "スミス", reading: "すみす" }, { text: "さん" }],
+      tvdewa: [{ text: "テレビ", reading: "てれび" }, { text: "ではありません" }],
+      l1_li: [{ text: "李", reading: "り" }, { text: "さん" }],
+      l1_mori: [{ text: "森", reading: "もり" }, { text: "さん" }],
+      l1_jc: [
+        { text: "J" }, { text: "C" },
+        { text: "企画", reading: "きかく" }
+      ],
+      l1_ono: [{ text: "小野", reading: "おの" }, { text: "さん" }],
+      l1_yoshida: [{ text: "吉田", reading: "よしだ" }, { text: "さん" }],
+      l1_ri_shuurei: [
+        { text: "李", reading: "り" },
+        { text: "秀麗", reading: "しゅうれい" },
+        { text: "さん" }
+      ],
+      l1_ri_shuurei_plain: [
+        { text: "李", reading: "り" },
+        { text: "秀麗", reading: "しゅうれい" }
+      ],
+      l1_douzo: [
+        { text: "どうぞよろしくお" },
+        { text: "願", reading: "ねが" },
+        { text: "いします" }
+      ],
+      l1_yoroshiku_onegai: [
+        { text: "よろしくお" },
+        { text: "願", reading: "ねが" },
+        { text: "いします" }
+      ],
+      l1_ono_midori: [
+        { text: "小野", reading: "おの" },
+        { text: "緑", reading: "みどり" }
+      ],
+      l3_nanakai: [{ text: "7" }, { text: "階", reading: "かい" }],
+      l3_kabanuriba: [{ text: "かばん" }, { text: "売", reading: "う" }, { text: "り" }, { text: "場", reading: "ば" }],
+      l3_ikkai: [{ text: "1" }, { text: "階", reading: "かい" }],
+      l3_nikai: [{ text: "2" }, { text: "階", reading: "かい" }],
+      l3_5800yen: [{ text: "5,800" }, { text: "円", reading: "えん" }],
+      l3_500yen: [{ text: "500" }, { text: "円", reading: "えん" }],
+      l4_yoshida: [{ text: "吉田", reading: "よしだ" }, { text: "さん" }],
+      l4_ono: [{ text: "小野", reading: "おの" }, { text: "さん" }],
+      l4_chikaku: [{ text: "近", reading: "ちか" }, { text: "く" }],
+      l4_hitorigurashi: [{ text: "一人", reading: "ひとり" }, { text: "暮", reading: "ぐ" }, { text: "らし" }],
+      l5_morikun: [{ text: "森", reading: "もり" }, { text: "君", reading: "くん" }],
+      l5_pekinshisha: [{ text: "北京", reading: "ぺきん" }, { text: "支社", reading: "ししゃ" }],
+      l5_okimasu: [{ text: "起", reading: "お" }, { text: "きます" }],
+      l5_okimashita: [{ text: "起", reading: "お" }, { text: "きました" }],
+      l5_yasumimashita: [{ text: "休", reading: "やす" }, { text: "みました" }],
+      l5_yasumimasendeshita: [{ text: "休", reading: "やす" }, { text: "みませんでした" }],
+      l5_yasumi_desu: [{ text: "休", reading: "やす" }, { text: "みです" }],
+      l5_hatarakimasu: [{ text: "働", reading: "はたら" }, { text: "きます" }],
+      l5_hatarakimashita: [{ text: "働", reading: "はたら" }, { text: "きました" }],
+      l5_hatarakimasen: [{ text: "働", reading: "はたら" }, { text: "きません" }],
+      l5_hatarakimasendeshita: [{ text: "働", reading: "はたら" }, { text: "きませんでした" }],
+      l5_nemasu: [{ text: "寝", reading: "ね" }, { text: "ます" }],
+      l5_hajimarimasu: [{ text: "始", reading: "はじ" }, { text: "まります" }],
+      l6_yoshida: [{ text: "吉田", reading: "よしだ" }, { text: "さん" }],
+      l6_juugatsu: [{ text: "10" }, { text: "月", reading: "がつ" }],
+      l6_nande: [{ text: "何", reading: "なん" }, { text: "で" }],
+      l6_11jihan: [{ text: "11" }, { text: "時", reading: "じ" }, { text: "半", reading: "はん" }],
+      l6_ikimasu: [{ text: "行", reading: "い" }, { text: "きます" }],
+      l6_ikimashita: [{ text: "行", reading: "い" }, { text: "きました" }],
+      l6_kimashita: [{ text: "来", reading: "き" }, { text: "ました" }],
+      l6_kaerimashita: [{ text: "帰", reading: "かえ" }, { text: "りました" }],
+      l6_aruite: [{ text: "歩", reading: "ある" }, { text: "いて" }],
+      l6_otsukaresama: [
+        { text: "お" },
+        { text: "疲", reading: "つか" },
+        { text: "れ" },
+        { text: "様", reading: "さま" },
+        { text: "でした" }
+      ]
+    };
+    Object.entries(mixedRubyParts).forEach(([key, parts]) => {
+      words[key].rubyParts = parts;
+    });
+    Object.entries(words).forEach(([key, word]) => {
+      word.key = key;
+    });
+    const templateFilenames = new Set(["interactive-lesson-template.html", "index.html"]);
+    const currentFilename = decodeURIComponent(location.pathname.split("/").pop() || "");
+    const isTemplatePreview =
+      location.pathname.includes("/japanese-video-lesson-web/assets/") &&
+      templateFilenames.has(currentFilename);
+    const sentenceAudioBase = isTemplatePreview ? "./audio/sentences" : "./assets/audio/sentences";
+    const S = (id, group, text, reading, romaji, meaning, parts, extra = {}) => ({
+      id, group, text, reading, romaji, meaning, parts,
+      audio: `${sentenceAudioBase}/${id}.mp3`,
+      ...extra
+    });
+    const p = (key, suffix = "") => ({ word: words[key], suffix });
+    const t = text => ({ text });
+    const isAllKanji = text => /^\p{Script=Han}+$/u.test(text);
+    const isAllKatakana = text => /^[\p{Script=Katakana}ー]+$/u.test(text);
+    const renderKatakanaRuby = (text, reading) => {
+      const characters = Array.from(text);
+      const readings = Array.from(reading);
+      if (characters.length !== readings.length) return text;
+      return characters.map((character, index) =>
+        `<ruby><rb>${character}</rb><rt>${readings[index]}</rt></ruby>`
+      ).join("");
+    };
+    const renderRubyPart = part => {
+      if (!part.reading) return part.text;
+      if (isAllKatakana(part.text)) return renderKatakanaRuby(part.text, part.reading);
+      return `<ruby><rb>${part.text}</rb><rt>${part.reading}</rt></ruby>`;
+    };
+    const renderWordText = word => {
+      if (word.rubyParts) return word.rubyParts.map(renderRubyPart).join("");
+      if (isAllKatakana(word.text)) {
+        return renderKatakanaRuby(word.text, word.reading);
+      }
+      if (isAllKanji(word.text)) {
+        return `<ruby><rb>${word.text}</rb><rt>${word.reading}</rt></ruby>`;
+      }
+      return word.text;
+    };
+    const speakerReadings = {
+      "小野": "おの",
+      "李": "り",
+      "森": "もり",
+      "吉田": "よしだ"
+    };
+    const renderSpeaker = speaker => speakerReadings[speaker]
+      ? `<ruby><rb>${speaker}</rb><rt>${speakerReadings[speaker]}</rt></ruby>`
+      : speaker;
+    const renderParts = parts => parts.map(part => {
+      if (part.text) return part.text;
+      return `<button class="word" data-word='${encodeURIComponent(JSON.stringify(part.word))}'>${renderWordText(part.word)}</button>${part.suffix || ""}`;
+    }).join("");
+
+    const lesson2Sentences = [
+      S("p1", "patterns", "これは本です。", "これは ほんです。", "Kore wa hon desu.", "这是书。", [p("korewa"), p("hon"), p("desu", "。")]),
+      S("p2", "patterns", "それは何ですか。", "それは なんですか。", "Sore wa nan desu ka.", "那是什么？", [p("sorewa"), p("nan"), p("question", "。")]),
+      S("p3", "patterns", "あれはだれの傘ですか。", "あれは だれの かさですか。", "Are wa dare no kasa desu ka.", "那是谁的伞？", [p("arewa"), p("dare"), p("no"), p("kasa"), p("question", "。")]),
+      S("p4", "patterns", "このカメラはスミスさんのです。", "この カメラは スミスさんのです。", "Kono kamera wa Sumisu-san no desu.", "这架照相机是史密斯先生/女士的。", [p("kono"), p("camera", "は"), p("smith"), p("no"), p("desu", "。")]),
+
+      S("a1", "dialogues", "これはテレビですか。", "これは テレビですか。", "Kore wa terebi desu ka.", "这是电视机吗？", [p("korewa"), p("tv"), p("question", "。")], { speaker: "甲", time: 25 }),
+      S("a2", "dialogues", "いいえ、それはテレビではありません。パソコンです。", "いいえ、それは テレビでは ありません。パソコンです。", "Iie, sore wa terebi dewa arimasen. Pasokon desu.", "不，那不是电视机。是电脑。", [p("iie", "、"), p("sorewa2"), p("tvdewa", "。"), p("pc"), p("desu", "。")], { speaker: "乙", time: 30 }),
+      S("b1", "dialogues", "それは何ですか。", "それは なんですか。", "Sore wa nan desu ka.", "那是什么？", [p("sore"), p("nan"), p("question", "。")], { speaker: "甲", time: 36 }),
+      S("b2", "dialogues", "これは日本語の本です。", "これは にほんごの ほんです。", "Kore wa nihongo no hon desu.", "这是日语书。", [p("korewa"), p("nihongo"), p("no"), p("hon"), p("desu", "。")], { speaker: "乙", time: 41 }),
+      S("c1", "dialogues", "森さんのかばんはどれですか。", "もりさんの かばんは どれですか。", "Mori-san no kaban wa dore desu ka.", "森先生/女士的包是哪一个？", [p("mori"), p("no"), p("bag", "は"), p("dore"), p("question", "。")], { speaker: "甲", time: 46 }),
+      S("c2", "dialogues", "あのかばんです。", "あの かばんです。", "Ano kaban desu.", "是那个包。", [p("ano"), p("bag"), p("desu", "。")], { speaker: "乙", time: 49 }),
+      S("d1", "dialogues", "そのノートはだれのですか。", "その ノートは だれのですか。", "Sono nōto wa dare no desu ka.", "那个笔记本是谁的？", [p("sono"), p("note", "は"), p("dare"), p("no"), p("question", "。")], { speaker: "甲", time: 52 }),
+      S("d2", "dialogues", "わたしのです。", "わたしのです。", "Watashi no desu.", "是我的。", [p("watashi"), p("no"), p("desu", "。")], { speaker: "乙", time: 55 }),
+
+      S("e1", "story", "李さん、それは何ですか。", "りさん、それは なんですか。", "Ri-san, sore wa nan desu ka.", "小李，那是什么？", [p("li", "、"), p("sorewa"), p("nan"), p("question", "。")], { speaker: "小野", time: 57 }),
+      S("e2", "story", "これですか。家族の写真です。", "これですか。かぞくの しゃしんです。", "Kore desu ka. Kazoku no shashin desu.", "这个吗？是全家人的照片。", [p("kore"), p("question", "。"), p("kazoku"), p("no"), p("shashin"), p("desu", "。")], { speaker: "李", time: 61 }),
+      S("e3", "story", "この方はどなたですか。", "この かたは どなたですか。", "Kono kata wa donata desu ka.", "这位是谁？", [p("konokata", "は"), p("donata"), p("question", "。")], { speaker: "小野", time: 66 }),
+      S("e4", "story", "わたしの母です。", "わたしの ははです。", "Watashi no haha desu.", "是我母亲。", [p("watashi"), p("no"), p("haha"), p("desu", "。")], { speaker: "李", time: 70 }),
+      S("e5", "story", "お母さんはおいくつですか。", "おかあさんは おいくつですか。", "Okāsan wa oikutsu desu ka.", "您母亲多大年纪？", [p("okaasan", "は"), p("oikutsu"), p("question", "。")], { speaker: "小野", time: 75 }),
+      S("e6", "story", "52歳です。", "ごじゅうにさいです。", "Gojūni-sai desu.", "52 岁。", [p("gojuuni"), p("desu", "。")], { speaker: "李", time: 79 }),
+      S("e7", "story", "小野さん、これ、どうぞ。", "おのさん、これ、どうぞ。", "Ono-san, kore, dōzo.", "小野，这个送给你。", [p("ono", "、"), p("douzo", "。")], { speaker: "李", time: 83 }),
+      S("e8", "story", "えっ、何ですか。", "えっ、なんですか。", "E, nan desu ka.", "咦，是什么？", [p("e", "、"), p("nan"), p("question", "。")], { speaker: "小野", time: 87 }),
+      S("e9", "story", "お土産です。", "おみやげです。", "Omiyage desu.", "是礼物（伴手礼）。", [p("omiyage"), p("desu", "。")], { speaker: "李", time: 91 }),
+      S("e10", "story", "わあ、シルクのハンカチですか。", "わあ、シルクの ハンカチですか。", "Wā, shiruku no hankachi desu ka.", "哇，是丝绸手帕吗？", [p("waa", "、"), p("silk"), p("no"), p("handkerchief"), p("question", "。")], { speaker: "小野", time: 96 }),
+      S("e11", "story", "ええ。スワトウのハンカチです。中国の名産品です。", "ええ。スワトウの ハンカチです。ちゅうごくの めいさんひんです。", "Ē. Suwatō no hankachi desu. Chūgoku no meisanhin desu.", "是的。是汕头的手帕。是中国的特产。", [p("ee", "。"), p("swatow"), p("no"), p("handkerchief"), p("desu", "。"), p("china"), p("no"), p("meisan"), p("desu", "。")], { speaker: "李", time: 101 }),
+      S("e12", "story", "どうもありがとうございます。", "どうも ありがとうございます。", "Dōmo arigatō gozaimasu.", "非常感谢。", [p("thanks", "。")], { speaker: "小野", time: 109 })
+    ];
+
+    const lesson1Sentences = [
+      S("l1-p1", "patterns", "李さんは中国人です。", "りさんは ちゅうごくじんです。", "Ri-san wa Chūgokujin desu.", "小李是中国人。", [p("l1_li"), p("l1_wa"), p("l1_chuugokujin"), p("l1_desu", "。")]),
+      S("l1-p2", "patterns", "森さんは学生ではありません。", "もりさんは がくせいでは ありません。", "Mori-san wa gakusei dewa arimasen.", "森先生/女士不是学生。", [p("l1_mori"), p("l1_wa"), p("l1_gakusei"), p("l1_dewaarimasen", "。")]),
+      S("l1-p3", "patterns", "森さんは日本人ですか。", "もりさんは にほんじんですか。", "Mori-san wa Nihonjin desu ka.", "森先生/女士是日本人吗？", [p("l1_mori"), p("l1_wa"), p("l1_nihonjin"), p("l1_desuka", "。")]),
+      S("l1-p4", "patterns", "李さんはJC企画の社員です。", "りさんは じぇーしーきかくの しゃいんです。", "Ri-san wa Jēshī Kikaku no shain desu.", "小李是JC策划公司的职员。", [p("l1_li"), p("l1_wa"), p("l1_jc"), p("l1_no"), p("l1_shain"), p("l1_desu", "。")]),
+
+      S("l1-a1", "dialogues", "わたしは李です。小野さんですか。", "わたしは りです。おのさんですか。", "Watashi wa Ri desu. Ono-san desu ka.", "我是小李。您是小野先生/女士吗？", [p("l1_watashi"), p("l1_wa"), p("l1_li_plain"), p("l1_desu", "。"), p("l1_ono"), p("l1_desuka", "。")], { speaker: "甲" }),
+      S("l1-a2", "dialogues", "はい、そうです。小野です。", "はい、そうです。おのです。", "Hai, sō desu. Ono desu.", "是的，我是小野。", [p("l1_hai", "、"), p("l1_soudesu", "。"), p("l1_ono_plain"), p("l1_desu", "。")], { speaker: "乙" }),
+      S("l1-b1", "dialogues", "森さんは学生ですか。", "もりさんは がくせいですか。", "Mori-san wa gakusei desu ka.", "森先生/女士是学生吗？", [p("l1_mori"), p("l1_wa"), p("l1_gakusei"), p("l1_desuka", "。")], { speaker: "甲" }),
+      S("l1-b2", "dialogues", "いいえ、学生ではありません。会社員です。", "いいえ、がくせいでは ありません。かいしゃいんです。", "Iie, gakusei dewa arimasen. Kaishain desu.", "不，不是学生，是公司职员。", [p("l1_iie", "、"), p("l1_gakusei"), p("l1_dewaarimasen", "。"), p("l1_kaishain"), p("l1_desu", "。")], { speaker: "乙" }),
+      S("l1-c1", "dialogues", "吉田さんですか。", "よしださんですか。", "Yoshida-san desu ka.", "您是吉田先生/女士吗？", [p("l1_yoshida"), p("l1_desuka", "。")], { speaker: "甲" }),
+      S("l1-c2", "dialogues", "いいえ、ちがいます。森です。", "いいえ、ちがいます。もりです。", "Iie, chigaimasu. Mori desu.", "不，不是。我是森。", [p("l1_iie", "、"), p("l1_chigaimasu", "。"), p("l1_mori_plain"), p("l1_desu", "。")], { speaker: "乙" }),
+      S("l1-d1", "dialogues", "李さんはJC企画の社員ですか。", "りさんは じぇーしーきかくの しゃいんですか。", "Ri-san wa Jēshī Kikaku no shain desu ka.", "小李是JC策划公司的职员吗？", [p("l1_li"), p("l1_wa"), p("l1_jc"), p("l1_no"), p("l1_shain"), p("l1_desuka", "。")], { speaker: "甲" }),
+      S("l1-d2", "dialogues", "はい、そうです。", "はい、そうです。", "Hai, sō desu.", "是的。", [p("l1_hai", "、"), p("l1_soudesu", "。")], { speaker: "乙" }),
+
+      S("l1-e1", "story", "JC企画の小野さんですか。", "じぇーしーきかくの おのさんですか。", "Jēshī Kikaku no Ono-san desu ka.", "您是JC策划公司的小野先生/女士吗？", [p("l1_jc"), p("l1_no"), p("l1_ono"), p("l1_desuka", "。")], { speaker: "李" }),
+      S("l1-e2", "story", "はい、小野です。李秀麗さんですか。", "はい、おのです。りしゅうれいさんですか。", "Hai, Ono desu. Ri Shūrei-san desu ka.", "是的，我是小野。您是李秀丽吗？", [p("l1_hai", "、"), p("l1_ono_plain"), p("l1_desu", "。"), p("l1_ri_shuurei"), p("l1_desuka", "。")], { speaker: "小野" }),
+      S("l1-e3", "story", "はい、李秀麗です。はじめまして。どうぞよろしくお願いします。", "はい、りしゅうれいです。はじめまして。どうぞ よろしく おねがいします。", "Hai, Ri Shūrei desu. Hajimemashite. Dōzo yoroshiku onegai shimasu.", "是的，我是李秀丽。初次见面，请多关照。", [p("l1_hai", "、"), p("l1_ri_shuurei_plain"), p("l1_desu", "。"), p("l1_hajimemashite", "。"), p("l1_douzo", "。")], { speaker: "李" }),
+      S("l1-e4", "story", "はじめまして、小野緑です。", "はじめまして、おのみどりです。", "Hajimemashite, Ono Midori desu.", "初次见面，我是小野绿。", [p("l1_hajimemashite", "、"), p("l1_ono_midori"), p("l1_desu", "。")], { speaker: "小野" }),
+      S("l1-e5", "story", "李さん、こんにちは。", "りさん、こんにちは。", "Ri-san, konnichiwa.", "小李，你好。", [p("l1_li", "、"), p("l1_konnichiwa", "。")], { speaker: "森" }),
+      S("l1-e6", "story", "吉田さんですか。", "よしださんですか。", "Yoshida-san desu ka.", "您是吉田先生/女士吗？", [p("l1_yoshida"), p("l1_desuka", "。")], { speaker: "李" }),
+      S("l1-e7", "story", "いいえ、わたしは吉田じゃありません。森です。", "いいえ、わたしは よしだじゃ ありません。もりです。", "Iie, watashi wa Yoshida ja arimasen. Mori desu.", "不，我不是吉田。我是森。", [p("l1_iie", "、"), p("l1_watashi"), p("l1_wa"), p("l1_yoshida_plain"), p("l1_jaarimasen", "。"), p("l1_mori_plain"), p("l1_desu", "。")], { speaker: "森" }),
+      S("l1-e8", "story", "あっ、森さんですか。どうもすみません。", "あっ、もりさんですか。どうも すみません。", "A, Mori-san desu ka. Dōmo sumimasen.", "啊，您是森先生/女士啊。实在对不起。", [p("l1_a", "、"), p("l1_mori"), p("l1_desuka", "。"), p("l1_sumimasen", "。")], { speaker: "李" }),
+      S("l1-e9", "story", "いいえ、どうぞよろしく。", "いいえ、どうぞ よろしく。", "Iie, dōzo yoroshiku.", "没关系，请多关照。", [p("l1_iie", "、"), p("l1_yoroshiku", "。")], { speaker: "森" }),
+      S("l1-e10", "story", "李秀麗です。こちらこそ、よろしくお願いします。", "りしゅうれいです。こちらこそ、よろしく おねがいします。", "Ri Shūrei desu. Kochira koso, yoroshiku onegai shimasu.", "我是李秀丽。我才要请您多关照。", [p("l1_ri_shuurei_plain"), p("l1_desu", "。"), p("l1_kochira", "、"), p("l1_yoroshiku_onegai", "。")], { speaker: "李" })
+    ];
+
+    const lesson3Sentences = [
+      S("l3-p1", "patterns", "ここはデパートです。", "ここは でぱーとです。", "Koko wa depāto desu.", "这里是百货商店。", [t("ここは"), p("l3_depaato"), p("desu", "。")]),
+      S("l3-p2", "patterns", "食堂はデパートの7階です。", "しょくどうは でぱーとの ななかいです。", "Shokudō wa depāto no nanakai desu.", "食堂在百货商店的七楼。", [p("l3_shokudou", "は"), p("l3_depaato"), p("no"), p("l3_nanakai"), p("desu", "。")]),
+      S("l3-p3", "patterns", "あそこもJC企画のビルです。", "あそこも じぇーしーきかくの びるです。", "Asoko mo Jēshī Kikaku no biru desu.", "那里也是JC策划公司的大楼。", [p("l3_asoko", "も"), p("l1_jc"), p("no"), p("l3_biru"), p("desu", "。")]),
+      S("l3-p4", "patterns", "かばん売り場は1階ですか、2階ですか。", "かばんうりばは いっかいですか、にかいですか。", "Kaban uriba wa ikkai desu ka, nikai desu ka.", "箱包柜台在一楼还是二楼？", [p("l3_kabanuriba", "は"), p("l3_ikkai"), p("question", "、"), p("l3_nikai"), p("question", "。")]),
+
+      S("l3-a1", "dialogues", "トイレはどこですか。", "といれは どこですか。", "Toire wa doko desu ka.", "洗手间在哪里？", [p("l3_toire", "は"), p("l3_doko"), p("question", "。")], { speaker: "甲" }),
+      S("l3-a2", "dialogues", "あちらです。", "あちらです。", "Achira desu.", "在那边。", [p("l3_achira"), p("desu", "。")], { speaker: "乙" }),
+      S("l3-b1", "dialogues", "ここは郵便局ですか、銀行ですか。", "ここは ゆうびんきょくですか、ぎんこうですか。", "Koko wa yūbinkyoku desu ka, ginkō desu ka.", "这里是邮局还是银行？", [t("ここは"), p("l3_yuubinkyoku"), p("question", "、"), p("l3_ginkou"), p("question", "。")], { speaker: "甲" }),
+      S("l3-b2", "dialogues", "銀行です。", "ぎんこうです。", "Ginkō desu.", "是银行。", [p("l3_ginkou"), p("desu", "。")], { speaker: "乙" }),
+      S("l3-c1", "dialogues", "これはいくらですか。", "これは いくらですか。", "Kore wa ikura desu ka.", "这个多少钱？", [p("korewa"), p("l3_ikura"), p("question", "。")], { speaker: "甲" }),
+      S("l3-c2", "dialogues", "それは5,800円です。", "それは ごせんはっぴゃくえんです。", "Sore wa gosen happyaku-en desu.", "那个是5800日元。", [p("sorewa"), p("l3_5800yen"), p("desu", "。")], { speaker: "乙" }),
+      S("l3-c3", "dialogues", "あれは？", "あれは？", "Are wa?", "那个呢？", [p("arewa", "？")], { speaker: "甲" }),
+      S("l3-c4", "dialogues", "あれも5,800円です。", "あれも ごせんはっぴゃくえんです。", "Are mo gosen happyaku-en desu.", "那个也是5800日元。", [t("あれも"), p("l3_5800yen"), p("desu", "。")], { speaker: "乙" }),
+
+      S("l3-e1", "story", "ここはコンビニです。隣は喫茶店です。", "ここは こんびにです。となりは きっさてんです。", "Koko wa konbini desu. Tonari wa kissaten desu.", "这里是便利店，旁边是咖啡馆。", [t("ここは"), p("l3_konbini"), p("desu", "。"), p("l3_tonari", "は"), p("l3_kissaten"), p("desu", "。")], { speaker: "小野" }),
+      S("l3-e2", "story", "あの建物はホテルですか、マンションですか。", "あの たてものは ほてるですか、まんしょんですか。", "Ano tatemono wa hoteru desu ka, manshon desu ka.", "那座建筑是酒店还是公寓楼？", [p("ano"), p("l3_tatemono", "は"), p("l3_hoteru"), p("question", "、"), p("l3_manshon"), p("question", "。")], { speaker: "李" }),
+      S("l3-e3", "story", "あそこはマンションです。", "あそこは まんしょんです。", "Asoko wa manshon desu.", "那里是公寓楼。", [p("l3_asoko", "は"), p("l3_manshon"), p("desu", "。")], { speaker: "小野" }),
+      S("l3-e4", "story", "あの建物は何ですか。", "あの たてものは なんですか。", "Ano tatemono wa nan desu ka.", "那座建筑是什么？", [p("ano"), p("l3_tatemono", "は"), p("l3_nan"), p("question", "。")], { speaker: "李" }),
+      S("l3-e5", "story", "あそこもマンションです。", "あそこも まんしょんです。", "Asoko mo manshon desu.", "那里也是公寓楼。", [p("l3_asoko", "も"), p("l3_manshon"), p("desu", "。")], { speaker: "小野" }),
+      S("l3-e6", "story", "マンションの隣は？", "まんしょんの となりは？", "Manshon no tonari wa?", "公寓楼旁边呢？", [p("l3_manshon"), p("no"), p("l3_tonari", "は？")], { speaker: "李" }),
+      S("l3-e7", "story", "マンションの隣は病院です。", "まんしょんの となりは びょういんです。", "Manshon no tonari wa byōin desu.", "公寓楼旁边是医院。", [p("l3_manshon"), p("no"), p("l3_tonari", "は"), p("l3_byouin"), p("desu", "。")], { speaker: "小野" }),
+      S("l3-e8", "story", "本屋はどこですか。", "ほんやは どこですか。", "Honya wa doko desu ka.", "书店在哪里？", [p("l3_honya", "は"), p("l3_doko"), p("question", "。")], { speaker: "李" }),
+      S("l3-e9", "story", "そこです。そのビルの2階です。", "そこです。その びるの にかいです。", "Soko desu. Sono biru no nikai desu.", "在那里，在那栋楼的二楼。", [p("l3_soko"), p("desu", "。"), p("l4_sono"), p("l3_biru"), p("no"), p("l3_nikai"), p("desu", "。")], { speaker: "小野" }),
+      S("l3-e10", "story", "あのう、東京の地図はどこですか。", "あのう、とうきょうの ちずは どこですか。", "Anō, Tōkyō no chizu wa doko desu ka.", "请问，东京地图在哪里？", [p("l3_anou", "、"), p("l3_toukyou"), p("no"), p("l3_chizu", "は"), p("l3_doko"), p("question", "。")], { speaker: "李" }),
+      S("l3-e11", "story", "地図ですか。そちらです。", "ちずですか。そちらです。", "Chizu desu ka. Sochira desu.", "地图吗？在那边。", [p("l3_chizu"), p("question", "。"), p("l3_sochira"), p("desu", "。")], { speaker: "店員" }),
+      S("l3-e12", "story", "いくらですか。", "いくらですか。", "Ikura desu ka.", "多少钱？", [p("l3_ikura"), p("question", "。")], { speaker: "李" }),
+      S("l3-e13", "story", "500円です。", "ごひゃくえんです。", "Gohyaku-en desu.", "500日元。", [p("l3_500yen"), p("desu", "。")], { speaker: "店員" })
+    ];
+
+    const lesson4Sentences = [
+      S("l4-p1", "patterns", "部屋に机と椅子があります。", "へやに つくえと いすが あります。", "Heya ni tsukue to isu ga arimasu.", "房间里有桌子和椅子。", [p("l4_heya", "に"), p("l4_tsukue", "と"), p("l4_isu", "が"), p("l4_arimasu", "。")]),
+      S("l4-p2", "patterns", "机の上に猫がいます。", "つくえの うえに ねこが います。", "Tsukue no ue ni neko ga imasu.", "桌子上有一只猫。", [p("l4_tsukue"), p("no"), p("l4_ue", "に"), p("l4_neko", "が"), p("l4_imasu", "。")]),
+      S("l4-p3", "patterns", "売店は駅の外にあります。", "ばいてんは えきの そとに あります。", "Baiten wa eki no soto ni arimasu.", "小卖部在车站外面。", [p("l4_baiten", "は"), p("l4_eki"), p("no"), p("l4_soto", "に"), p("l4_arimasu", "。")]),
+      S("l4-p4", "patterns", "吉田さんは庭にいます。", "よしださんは にわに います。", "Yoshida-san wa niwa ni imasu.", "吉田先生/女士在院子里。", [p("l4_yoshida", "は"), p("l4_niwa", "に"), p("l4_imasu", "。")]),
+
+      S("l4-a1", "dialogues", "その箱の中に何がありますか。", "その はこの なかに なにが ありますか。", "Sono hako no naka ni nani ga arimasu ka.", "那个箱子里有什么？", [p("l4_sono"), p("l4_hako"), p("no"), p("l4_naka", "に"), p("l4_nani", "が"), p("l4_arimasu", "か。")], { speaker: "甲" }),
+      S("l4-a2", "dialogues", "時計とメガネがあります。", "とけいと めがねが あります。", "Tokei to megane ga arimasu.", "有手表和眼镜。", [p("l4_tokei", "と"), p("l4_megane", "が"), p("l4_arimasu", "。")], { speaker: "乙" }),
+      S("l4-b1", "dialogues", "部屋にだれがいますか。", "へやに だれが いますか。", "Heya ni dare ga imasu ka.", "房间里有谁？", [p("l4_heya", "に"), p("l4_dare", "が"), p("l4_imasu", "か。")], { speaker: "甲" }),
+      S("l4-b2", "dialogues", "だれもいません。", "だれも いません。", "Dare mo imasen.", "谁也不在。", [p("l4_daremo"), t("いません。")], { speaker: "乙" }),
+      S("l4-c1", "dialogues", "小野さんの家はどこにありますか。", "おのさんの いえは どこに ありますか。", "Ono-san no ie wa doko ni arimasu ka.", "小野先生/女士的家在哪里？", [p("l4_ono"), p("no"), p("l4_ie", "は"), p("l3_doko", "に"), p("l4_arimasu", "か。")], { speaker: "甲" }),
+      S("l4-c2", "dialogues", "横浜にあります。", "よこはまに あります。", "Yokohama ni arimasu.", "在横滨。", [p("l4_yokohama", "に"), p("l4_arimasu", "。")], { speaker: "乙" }),
+      S("l4-d1", "dialogues", "あそこに犬がいますね。", "あそこに いぬが いますね。", "Asoko ni inu ga imasu ne.", "那里有一只狗啊。", [p("l3_asoko", "に"), p("l4_inu", "が"), p("l4_imasu", "ね。")], { speaker: "甲" }),
+      S("l4-d2", "dialogues", "ええ、わたしの犬です。", "ええ、わたしの いぬです。", "Ē, watashi no inu desu.", "是的，是我的狗。", [p("l4_ee", "、"), p("watashi"), p("no"), p("l4_inu"), p("desu", "。")], { speaker: "乙" }),
+
+      S("l4-e1", "story", "小野さん、会社はどこにありますか。", "おのさん、かいしゃは どこに ありますか。", "Ono-san, kaisha wa doko ni arimasu ka.", "小野，公司在哪里？", [p("l4_ono", "、"), p("l4_kaisha", "は"), p("l3_doko", "に"), p("l4_arimasu", "か。")], { speaker: "李" }),
+      S("l4-e2", "story", "ええと、ここです。", "ええと、ここです。", "Ēto, koko desu.", "嗯，在这里。", [t("ええと、ここ"), p("desu", "。")], { speaker: "小野" }),
+      S("l4-e3", "story", "近くに駅がありますか。", "ちかくに えきが ありますか。", "Chikaku ni eki ga arimasu ka.", "附近有车站吗？", [p("l4_chikaku", "に"), p("l4_eki", "が"), p("l4_arimasu", "か。")], { speaker: "李" }),
+      S("l4-e4", "story", "ええ。JRと地下鉄の駅があります。", "ええ。じぇーあーると ちかてつの えきが あります。", "Ē. Jēāru to chikatetsu no eki ga arimasu.", "有，有JR车站和地铁站。", [p("l4_ee", "。"), p("l4_jr", "と"), p("l4_chikatetsu"), p("no"), p("l4_eki", "が"), p("l4_arimasu", "。")], { speaker: "小野" }),
+      S("l4-e5", "story", "JRの駅はここです。", "じぇーあーるの えきは ここです。", "Jēāru no eki wa koko desu.", "JR车站在这里。", [p("l4_jr"), p("no"), p("l4_eki", "は"), t("ここ"), p("desu", "。")], { speaker: "小野" }),
+      S("l4-e6", "story", "地下鉄の駅はここですね。", "ちかてつの えきは ここですね。", "Chikatetsu no eki wa koko desu ne.", "地铁站在这里吧。", [p("l4_chikatetsu"), p("no"), p("l4_eki", "は"), t("ここ"), p("desu", "ね。")], { speaker: "李" }),
+      S("l4-e7", "story", "ええ、そうです。JRの駅の隣に地下鉄の駅があります。", "ええ、そうです。じぇーあーるの えきの となりに ちかてつの えきが あります。", "Ē, sō desu. Jēāru no eki no tonari ni chikatetsu no eki ga arimasu.", "是的。JR车站旁边有地铁站。", [p("l4_ee", "、"), p("l4_soudesu", "。"), p("l4_jr"), p("no"), p("l4_eki"), p("no"), p("l3_tonari", "に"), p("l4_chikatetsu"), p("no"), p("l4_eki", "が"), p("l4_arimasu", "。")], { speaker: "小野" }),
+      S("l4-e8", "story", "小野さんの家はどちらですか。", "おのさんの いえは どちらですか。", "Ono-san no ie wa dochira desu ka.", "小野的家在哪里？", [p("l4_ono"), p("no"), p("l4_ie", "は"), p("l4_dochira"), p("question", "。")], { speaker: "李" }),
+      S("l4-e9", "story", "わたしの家は横浜です。", "わたしの いえは よこはまです。", "Watashi no ie wa Yokohama desu.", "我家在横滨。", [p("watashi"), p("no"), p("l4_ie", "は"), p("l4_yokohama"), p("desu", "。")], { speaker: "小野" }),
+      S("l4-e10", "story", "ご家族も横浜ですか。", "ごかぞくも よこはまですか。", "Go-kazoku mo Yokohama desu ka.", "您的家人也在横滨吗？", [t("ご"), p("kazoku", "も"), p("l4_yokohama"), p("question", "。")], { speaker: "李" }),
+      S("l4-e11", "story", "いいえ、わたしは一人暮らしです。", "いいえ、わたしは ひとりぐらしです。", "Iie, watashi wa hitori-gurashi desu.", "不，我一个人生活。", [p("iie", "、"), p("watashi", "は"), p("l4_hitorigurashi"), p("desu", "。")], { speaker: "小野" }),
+      S("l4-e12", "story", "ご両親はどちらですか。", "ごりょうしんは どちらですか。", "Go-ryōshin wa dochira desu ka.", "您的父母在哪里？", [t("ご"), p("l4_ryoushin", "は"), p("l4_dochira"), p("question", "。")], { speaker: "李" }),
+      S("l4-e13", "story", "両親は名古屋にいます。", "りょうしんは なごやに います。", "Ryōshin wa Nagoya ni imasu.", "父母在名古屋。", [p("l4_ryoushin", "は"), p("l4_nagoya", "に"), p("l4_imasu", "。")], { speaker: "小野" }),
+      S("l4-e14", "story", "ご兄弟は？", "ごきょうだいは？", "Go-kyōdai wa?", "您的兄弟姐妹呢？", [t("ご"), p("l4_kyoudai", "は？")], { speaker: "李" }),
+      S("l4-e15", "story", "大阪に妹がいます。", "おおさかに いもうとが います。", "Ōsaka ni imōto ga imasu.", "妹妹在大阪。", [p("l4_oosaka", "に"), p("l4_imouto", "が"), p("l4_imasu", "。")], { speaker: "小野" })
+    ];
+
+    const lesson5Sentences = [
+      S("l5-p1", "patterns", "今4時です。", "いま よじです。", "Ima yo-ji desu.", "现在四点。", [p("l5_ima"), t("4"), p("l5_ji"), p("desu", "。")]),
+      S("l5-p2", "patterns", "森さんは7時に起きます。", "もりさんは しちじに おきます。", "Mori-san wa shichi-ji ni okimasu.", "森先生/女士七点起床。", [p("mori", "は"), t("7"), p("l5_ji", "に"), p("l5_okimasu", "。")]),
+      S("l5-p3", "patterns", "森さんは先週休みました。", "もりさんは せんしゅう やすみました。", "Mori-san wa senshū yasumimashita.", "森先生/女士上周休息了。", [p("mori", "は"), p("l5_senshuu"), p("l5_yasumimashita", "。")]),
+      S("l5-p4", "patterns", "わたしは昨日働きませんでした。", "わたしは きのう はたらきませんでした。", "Watashi wa kinō hatarakimasen deshita.", "我昨天没有工作。", [p("watashi", "は"), p("l5_kinou"), p("l5_hatarakimasendeshita", "。")]),
+
+      S("l5-a1", "dialogues", "毎日、何時に寝ますか。", "まいにち、なんじに ねますか。", "Mainichi, nanji ni nemasu ka.", "每天几点睡觉？", [p("l5_mainichi", "、"), p("l5_nanji", "に"), p("l5_nemasu", "か。")], { speaker: "甲" }),
+      S("l5-a2", "dialogues", "11時30分に寝ます。", "じゅういちじ さんじゅっぷんに ねます。", "Jūichi-ji sanjuppun ni nemasu.", "十一点半睡觉。", [t("11"), p("l5_ji"), t("30"), p("l5_fun", "に"), p("l5_nemasu", "。")], { speaker: "乙" }),
+      S("l5-b1", "dialogues", "昨日、何時から何時まで働きましたか。", "きのう、なんじから なんじまで はたらきましたか。", "Kinō, nanji kara nanji made hatarakimashita ka.", "昨天从几点工作到几点？", [p("l5_kinou", "、"), p("l5_nanji"), p("l5_kara"), p("l5_nanji"), p("l5_made"), p("l5_hatarakimashita", "か。")], { speaker: "甲" }),
+      S("l5-b2", "dialogues", "9時から6時まで働きました。", "くじから ろくじまで はたらきました。", "Ku-ji kara roku-ji made hatarakimashita.", "从九点工作到六点。", [t("9"), p("l5_ji"), p("l5_kara"), t("6"), p("l5_ji"), p("l5_made"), p("l5_hatarakimashita", "。")], { speaker: "乙" }),
+      S("l5-c1", "dialogues", "先週、休みましたか。", "せんしゅう、やすみましたか。", "Senshū, yasumimashita ka.", "上周休息了吗？", [p("l5_senshuu", "、"), p("l5_yasumimashita", "か。")], { speaker: "甲" }),
+      S("l5-c2", "dialogues", "いいえ、休みませんでした。", "いいえ、やすみませんでした。", "Iie, yasumimasen deshita.", "不，没有休息。", [p("iie", "、"), p("l5_yasumimasendeshita", "。")], { speaker: "乙" }),
+      S("l5-d1", "dialogues", "試験はいつ始まりますか。", "しけんは いつ はじまりますか。", "Shiken wa itsu hajimarimasu ka.", "考试什么时候开始？", [p("l5_shiken", "は"), p("l5_itsu"), p("l5_hajimarimasu", "か。")], { speaker: "甲" }),
+      S("l5-d2", "dialogues", "来週の木曜日です。", "らいしゅうの もくようびです。", "Raishū no mokuyōbi desu.", "下周四。", [p("l5_raishuu"), p("no"), p("l5_mokuyoubi"), p("desu", "。")], { speaker: "乙" }),
+
+      S("l5-e1", "story", "小野さん、李さんの歓迎会はいつですか。", "おのさん、りさんの かんげいかいは いつですか。", "Ono-san, Ri-san no kangeikai wa itsu desu ka.", "小野，李小姐的欢迎会是什么时候？", [p("ono", "、"), p("li"), p("no"), p("l5_kangeikai", "は"), p("l5_itsu"), p("question", "。")], { speaker: "吉田" }),
+      S("l5-e2", "story", "あさっての夜です。", "あさっての よるです。", "Asatte no yoru desu.", "后天晚上。", [p("l5_asatte"), p("no"), p("l5_yoru"), p("desu", "。")], { speaker: "小野" }),
+      S("l5-e3", "story", "何時からですか。", "なんじからですか。", "Nanji kara desu ka.", "几点开始？", [p("l5_nanji"), p("l5_kara"), p("question", "。")], { speaker: "吉田" }),
+      S("l5-e4", "story", "6時からです。", "ろくじからです。", "Roku-ji kara desu.", "六点开始。", [t("6"), p("l5_ji"), p("l5_kara"), p("desu", "。")], { speaker: "小野" }),
+      S("l5-e5", "story", "森君、おはよう。今何時ですか。", "もりくん、おはよう。いま なんじですか。", "Mori-kun, ohayō. Ima nanji desu ka.", "森君，早上好。现在几点？", [p("l5_morikun", "、"), p("l5_ohayou", "。"), p("l5_ima"), p("l5_nanji"), p("question", "。")], { speaker: "吉田" }),
+      S("l5-e6", "story", "10時15分です。", "じゅうじ じゅうごふんです。", "Jū-ji jūgo-fun desu.", "十点十五分。", [t("10"), p("l5_ji"), t("15"), p("l5_fun"), p("desu", "。")], { speaker: "森" }),
+      S("l5-e7", "story", "遅刻ですね。", "ちこくですね。", "Chikoku desu ne.", "迟到了啊。", [p("l5_chikoku"), p("desu", "ね。")], { speaker: "吉田" }),
+      S("l5-e8", "story", "すみません、課長。今朝9時に起きました。", "すみません、かちょう。けさ くじに おきました。", "Sumimasen, kachō. Kesa ku-ji ni okimashita.", "对不起，科长。今天早上九点才起床。", [p("l5_sumimasen", "、"), p("l5_kachou", "。"), p("l5_kesa"), t("9"), p("l5_ji", "に"), p("l5_okimashita", "。")], { speaker: "森" }),
+      S("l5-e9", "story", "森さんは毎朝何時に起きますか。", "もりさんは まいあさ なんじに おきますか。", "Mori-san wa maiasa nanji ni okimasu ka.", "森先生每天早上几点起床？", [p("mori", "は"), p("l5_maiasa"), p("l5_nanji", "に"), p("l5_okimasu", "か。")], { speaker: "李" }),
+      S("l5-e10", "story", "いつもは7時ごろです。李さんは？", "いつもは しちじごろです。りさんは？", "Itsumo wa shichi-ji goro desu. Ri-san wa?", "平时七点左右。李小姐呢？", [p("l5_itsumo", "は"), t("7"), p("l5_ji"), p("l5_goro"), p("desu", "。"), p("li", "は？")], { speaker: "森" }),
+      S("l5-e11", "story", "わたしは6時ごろです。", "わたしは ろくじごろです。", "Watashi wa roku-ji goro desu.", "我是六点左右。", [p("watashi", "は"), t("6"), p("l5_ji"), p("l5_goro"), p("desu", "。")], { speaker: "李" }),
+      S("l5-e12", "story", "北京支社は何時に始まりますか。", "ぺきんししゃは なんじに はじまりますか。", "Pekin shisha wa nanji ni hajimarimasu ka.", "北京分公司几点开始上班？", [p("l5_pekinshisha", "は"), p("l5_nanji", "に"), p("l5_hajimarimasu", "か。")], { speaker: "森" }),
+      S("l5-e13", "story", "8時です。午前8時から午後5時まで働きます。", "はちじです。ごぜん はちじから ごご ごじまで はたらきます。", "Hachi-ji desu. Gozen hachi-ji kara gogo go-ji made hatarakimasu.", "八点。上午八点工作到下午五点。", [t("8"), p("l5_ji"), p("desu", "。"), p("l5_gozen"), t("8"), p("l5_ji"), p("l5_kara"), p("l5_gogo"), t("5"), p("l5_ji"), p("l5_made"), p("l5_hatarakimasu", "。")], { speaker: "李" }),
+      S("l5-e14", "story", "土曜日は？", "どようびは？", "Doyōbi wa?", "星期六呢？", [p("l5_doyoubi", "は？")], { speaker: "森" }),
+      S("l5-e15", "story", "土曜日は働きません。土曜日と日曜日は休みです。", "どようびは はたらきません。どようびと にちようびは やすみです。", "Doyōbi wa hatarakimasen. Doyōbi to nichiyōbi wa yasumi desu.", "星期六不上班。星期六和星期日休息。", [p("l5_doyoubi", "は"), p("l5_hatarakimasen", "。"), p("l5_doyoubi", "と"), p("l5_nichiyoubi", "は"), p("l5_yasumi_desu", "。")], { speaker: "李" })
+    ];
+
+    const lesson6Sentences = [
+      S("l6-p1", "patterns", "吉田さんは来月中国へ行きます。", "よしださんは らいげつ ちゅうごくへ いきます。", "Yoshida-san wa raigetsu Chūgoku e ikimasu.", "吉田先生/女士下个月去中国。", [p("l6_yoshida", "は"), p("l6_raigetsu"), p("l6_chuugoku", "へ"), p("l6_ikimasu", "。")]),
+      S("l6-p2", "patterns", "李さんは先月北京から来ました。", "りさんは せんげつ ぺきんから きました。", "Ri-san wa sengetsu Pekin kara kimashita.", "小李上个月从北京来。", [p("li", "は"), p("l6_sengetsu"), p("l6_pekin", "から"), p("l6_kimashita", "。")]),
+      S("l6-p3", "patterns", "小野さんは友達と帰りました。", "おのさんは ともだちと かえりました。", "Ono-san wa tomodachi to kaerimashita.", "小野和朋友一起回去了。", [p("ono", "は"), p("l6_tomodachi", "と"), p("l6_kaerimashita", "。")]),
+      S("l6-p4", "patterns", "森さんは東京から広島まで新幹線で行きます。", "もりさんは とうきょうから ひろしままで しんかんせんで いきます。", "Mori-san wa Tōkyō kara Hiroshima made shinkansen de ikimasu.", "森先生/女士从东京坐新干线去广岛。", [p("mori", "は"), p("l6_toukyou", "から"), p("l6_hiroshima", "まで"), p("l6_shinkansen", "で"), p("l6_ikimasu", "。")]),
+
+      S("l6-a1", "dialogues", "いつアメリカへ行きますか。", "いつ あめりかへ いきますか。", "Itsu Amerika e ikimasu ka.", "什么时候去美国？", [p("l5_itsu"), p("l6_amerika", "へ"), p("l6_ikimasu", "か。")], { speaker: "甲" }),
+      S("l6-a2", "dialogues", "10月に行きます。", "じゅうがつに いきます。", "Jūgatsu ni ikimasu.", "十月去。", [p("l6_juugatsu", "に"), p("l6_ikimasu", "。")], { speaker: "乙" }),
+      S("l6-b1", "dialogues", "駅へ何で行きますか。", "えきへ なんで いきますか。", "Eki e nan de ikimasu ka.", "怎么去车站？", [p("l6_eki", "へ"), p("l6_nande"), p("l6_ikimasu", "か。")], { speaker: "甲" }),
+      S("l6-b2", "dialogues", "自転車で行きます。", "じてんしゃで いきます。", "Jitensha de ikimasu.", "骑自行车去。", [p("l6_jitensha", "で"), p("l6_ikimasu", "。")], { speaker: "乙" }),
+      S("l6-c1", "dialogues", "だれと美術館へ行きますか。", "だれと びじゅつかんへ いきますか。", "Dare to bijutsukan e ikimasu ka.", "和谁去美术馆？", [p("l6_dare", "と"), p("l6_bijutsukan", "へ"), p("l6_ikimasu", "か。")], { speaker: "甲" }),
+      S("l6-c2", "dialogues", "友達と行きます。", "ともだちと いきます。", "Tomodachi to ikimasu.", "和朋友一起去。", [p("l6_tomodachi", "と"), p("l6_ikimasu", "。")], { speaker: "乙" }),
+      S("l6-d1", "dialogues", "大阪から上海まで飛行機で行きますか。", "おおさかから しゃんはいまで ひこうきで いきますか。", "Ōsaka kara Shanhai made hikōki de ikimasu ka.", "从大阪到上海坐飞机去吗？", [p("l6_oosaka", "から"), p("l6_shanhai", "まで"), p("l6_hikouki", "で"), p("l6_ikimasu", "か。")], { speaker: "甲" }),
+      S("l6-d2", "dialogues", "いいえ、フェリーで行きます。", "いいえ、ふぇりーで いきます。", "Iie, ferī de ikimasu.", "不，坐渡轮去。", [p("iie", "、"), p("l6_ferii", "で"), p("l6_ikimasu", "。")], { speaker: "乙" }),
+
+      S("l6-e1", "story", "李さん、昨日は何時にアパートへ帰りましたか。", "りさん、きのうは なんじに あぱーとへ かえりましたか。", "Ri-san, kinō wa nanji ni apāto e kaerimashita ka.", "小李，昨天几点回到公寓？", [p("li", "、"), p("l6_kinou", "は"), p("l5_nanji", "に"), p("l6_apaato", "へ"), p("l6_kaerimashita", "か。")], { speaker: "吉田" }),
+      S("l6-e2", "story", "ええと、たしか11時半ごろです。", "ええと、たしか じゅういちじはんごろです。", "Ēto, tashika jūichi-ji han goro desu.", "嗯，我记得是十一点半左右。", [p("l6_eeto", "、"), p("l6_tashika"), p("l6_11jihan"), p("l5_goro"), p("desu", "。")], { speaker: "李" }),
+      S("l6-e3", "story", "何で帰りましたか。タクシーですか。", "なんで かえりましたか。たくしーですか。", "Nan de kaerimashita ka. Takushī desu ka.", "怎么回去的？坐出租车吗？", [p("l6_nande"), p("l6_kaerimashita", "か。"), p("l6_takushii"), p("question", "。")], { speaker: "吉田" }),
+      S("l6-e4", "story", "電車です。渋谷まで電車で行きました。駅からアパートまで歩いて帰りました。", "でんしゃです。しぶやまで でんしゃで いきました。えきから あぱーとまで あるいて かえりました。", "Densha desu. Shibuya made densha de ikimashita. Eki kara apāto made aruite kaerimashita.", "坐电车。坐电车到涩谷，再从车站步行回公寓。", [p("l6_densha"), p("desu", "。"), p("l6_shibuya", "まで"), p("l6_densha", "で"), p("l6_ikimashita", "。"), p("l6_eki", "から"), p("l6_apaato", "まで"), p("l6_aruite"), p("l6_kaerimashita", "。")], { speaker: "李" }),
+      S("l6-e5", "story", "小野さんは？", "おのさんは？", "Ono-san wa?", "小野呢？", [p("ono", "は？")], { speaker: "吉田" }),
+      S("l6-e6", "story", "わたしも電車です。駅からはタクシーでうちへ帰りました。", "わたしも でんしゃです。えきからは たくしーで うちへ かえりました。", "Watashi mo densha desu. Eki kara wa takushī de uchi e kaerimashita.", "我也是坐电车。从车站坐出租车回家。", [p("watashi", "も"), p("l6_densha"), p("desu", "。"), p("l6_eki", "からは"), p("l6_takushii", "で"), p("l6_uchi", "へ"), p("l6_kaerimashita", "。")], { speaker: "小野" }),
+      S("l6-e7", "story", "何時に帰りましたか。", "なんじに かえりましたか。", "Nanji ni kaerimashita ka.", "几点回去的？", [p("l5_nanji", "に"), p("l6_kaerimashita", "か。")], { speaker: "李" }),
+      S("l6-e8", "story", "12時ごろです。", "じゅうにじごろです。", "Jūni-ji goro desu.", "十二点左右。", [t("12"), p("l5_ji"), p("l5_goro"), p("desu", "。")], { speaker: "小野" }),
+      S("l6-e9", "story", "森さん、ゆうべはまっすぐ帰りましたか。", "もりさん、ゆうべは まっすぐ かえりましたか。", "Mori-san, yūbe wa massugu kaerimashita ka.", "森，昨晚直接回家了吗？", [p("mori", "、"), p("l6_yuube", "は"), p("l6_massugu"), p("l6_kaerimashita", "か。")], { speaker: "小野" }),
+      S("l6-e10", "story", "いいえ、課長といっしょに銀座へ行きました。", "いいえ、かちょうと いっしょに ぎんざへ いきました。", "Iie, kachō to issho ni Ginza e ikimashita.", "不，和科长一起去了银座。", [p("iie", "、"), p("l6_kachou", "と"), p("l6_issho", "に"), p("l6_ginza", "へ"), p("l6_ikimashita", "。")], { speaker: "森" }),
+      S("l6-e11", "story", "えっ、銀座ですか。", "えっ、ぎんざですか。", "E, Ginza desu ka.", "咦，银座吗？", [p("e", "、"), p("l6_ginza"), p("question", "。")], { speaker: "李" }),
+      S("l6-e12", "story", "何時にうちへ帰りましたか。", "なんじに うちへ かえりましたか。", "Nanji ni uchi e kaerimashita ka.", "几点回家的？", [p("l5_nanji", "に"), p("l6_uchi", "へ"), p("l6_kaerimashita", "か。")], { speaker: "小野" }),
+      S("l6-e13", "story", "夜中の2時です。", "よなかの にじです。", "Yonaka no ni-ji desu.", "半夜两点。", [p("l6_yonaka"), p("no"), t("2"), p("l5_ji"), p("desu", "。")], { speaker: "森" }),
+      S("l6-e14", "story", "2時ですか。それはお疲れ様でした。", "にじですか。それは おつかれさまでした。", "Ni-ji desu ka. Sore wa otsukaresama deshita.", "两点吗？真是辛苦了。", [t("2"), p("l5_ji"), p("question", "。"), p("sorewa"), p("l6_otsukaresama", "。")], { speaker: "李" })
+    ];
+
+    const lesson7Sentences = [
+      S("l7-1", "patterns", "一", "いち", "ichi", "一（1）", [p("l7_ichi")]),
+      S("l7-2", "patterns", "二", "に", "ni", "二（2）", [p("l7_ni")]),
+      S("l7-3", "patterns", "三", "さん", "san", "三（3）", [p("l7_san")]),
+      S("l7-4", "patterns", "四", "よん", "yon", "四（4）", [p("l7_yon")]),
+      S("l7-5", "patterns", "五", "ご", "go", "五（5）", [p("l7_go")]),
+      S("l7-6", "dialogues", "六", "ろく", "roku", "六（6）", [p("l7_roku")]),
+      S("l7-7", "dialogues", "七", "なな", "nana", "七（7）", [p("l7_nana")]),
+      S("l7-8", "dialogues", "八", "はち", "hachi", "八（8）", [p("l7_hachi")]),
+      S("l7-9", "dialogues", "九", "きゅう", "kyū", "九（9）", [p("l7_kyuu")]),
+      S("l7-10", "dialogues", "十", "じゅう", "jū", "十（10）", [p("l7_juu")]),
+      S(
+        "l7-sequence",
+        "story",
+        "一、二、三、四、五、六、七、八、九、十。",
+        "いち、に、さん、よん、ご、ろく、なな、はち、きゅう、じゅう。",
+        "Ichi, ni, san, yon, go, roku, nana, hachi, kyū, jū.",
+        "从一数到十。",
+        [
+          p("l7_ichi", "、"), p("l7_ni", "、"), p("l7_san", "、"), p("l7_yon", "、"),
+          p("l7_go", "、"), p("l7_roku", "、"), p("l7_nana", "、"), p("l7_hachi", "、"),
+          p("l7_kyuu", "、"), p("l7_juu", "。")
+        ]
+      )
+    ];
+
+    const lessons = {
+      lesson1: {
+        number: "01",
+        label: "第一课",
+        title: "李さんは中国人です",
+        titleHtml: "<ruby><rb>李</rb><rt>り</rt></ruby>さんは<ruby><rb>中国人</rb><rt>ちゅうごくじん</rt></ruby>です",
+        eyebrow: "第 1 课 · 判断句与自我介绍",
+        sentences: lesson1Sentences,
+        groups: {
+          patterns: { label: "核心句型", desc: "掌握「A は B です」的肯定、否定和疑问表达。" },
+          dialogues: { label: "基础会话", desc: "练习身份、职业与所属公司的确认和回答。" },
+          story: { label: "应用课文", desc: "出迎え：初次见面、认人和相互致意。" }
+        }
+      },
+      lesson2: {
+        number: "02",
+        label: "第二课",
+        title: "これは本です",
+        titleHtml: "これは<ruby><rb>本</rb><rt>ほん</rt></ruby>です",
+        eyebrow: "第 2 课 · 指示代词与所属关系",
+        sentences: lesson2Sentences,
+        groups: {
+          patterns: { label: "核心句型", desc: "先掌握「これ・それ・あれ」和所属关系的基本表达。" },
+          dialogues: { label: "基础会话", desc: "在问答中辨认物品、所属人和指示距离。" },
+          story: { label: "应用课文", desc: "家族の写真：介绍家人、询问年龄与赠送礼物。" }
+        }
+      },
+      lesson3: {
+        number: "03",
+        label: "第三课",
+        title: "ここはデパートです",
+        titleHtml: "ここは<ruby><rb>デ</rb><rt>で</rt></ruby><ruby><rb>パ</rb><rt>ぱ</rt></ruby><ruby><rb>ー</rb><rt>ー</rt></ruby><ruby><rb>ト</rb><rt>と</rt></ruby>です",
+        eyebrow: "第 3 课 · 场所、楼层与价格",
+        sentences: lesson3Sentences,
+        groups: {
+          patterns: { label: "核心句型", desc: "掌握地点判断、楼层表达和二选一问句。" },
+          dialogues: { label: "基础会话", desc: "练习询问位置、设施和商品价格。" },
+          story: { label: "应用课文", desc: "ホテルの周辺：确认周边建筑并在书店询问地图。" }
+        }
+      },
+      lesson4: {
+        number: "04",
+        label: "第四课",
+        title: "部屋に机と椅子があります",
+        titleHtml: "<ruby><rb>部屋</rb><rt>へや</rt></ruby>に<ruby><rb>机</rb><rt>つくえ</rt></ruby>と<ruby><rb>椅子</rb><rt>いす</rt></ruby>があります",
+        eyebrow: "第 4 课 · 存在句与方位",
+        sentences: lesson4Sentences,
+        groups: {
+          patterns: { label: "核心句型", desc: "区分「あります」与「います」，描述物品、人物和动物的位置。" },
+          dialogues: { label: "基础会话", desc: "练习询问箱内物品、房间里的人和住宅位置。" },
+          story: { label: "应用课文", desc: "会社の場所：说明车站、住宅和家人的所在地。" }
+        }
+      },
+      lesson5: {
+        number: "05",
+        label: "第五课",
+        title: "森さんは7時に起きます",
+        titleHtml: "<ruby><rb>森</rb><rt>もり</rt></ruby>さんは7<ruby><rb>時</rb><rt>じ</rt></ruby>に<ruby><rb>起</rb><rt>お</rt></ruby>きます",
+        eyebrow: "第 5 课 · 时间与动词过去式",
+        sentences: lesson5Sentences,
+        groups: {
+          patterns: { label: "核心句型", desc: "掌握具体时刻、过去式和过去否定表达。" },
+          dialogues: { label: "基础会话", desc: "练习作息时间、工作时段和日期问答。" },
+          story: { label: "应用课文", desc: "遅刻：围绕作息、迟到和北京分公司的工作时间展开会话。" }
+        }
+      },
+      lesson6: {
+        number: "06",
+        label: "第六课",
+        title: "吉田さんは来月中国へ行きます",
+        titleHtml: "<ruby><rb>吉田</rb><rt>よしだ</rt></ruby>さんは<ruby><rb>来月</rb><rt>らいげつ</rt></ruby><ruby><rb>中国</rb><rt>ちゅうごく</rt></ruby>へ<ruby><rb>行</rb><rt>い</rt></ruby>きます",
+        eyebrow: "第 6 课 · 移动方向与交通方式",
+        sentences: lesson6Sentences,
+        groups: {
+          patterns: { label: "核心句型", desc: "用「へ・から・まで・で・と」表达移动方向、范围和方式。" },
+          dialogues: { label: "基础会话", desc: "练习出行时间、交通工具与同行对象。" },
+          story: { label: "应用课文", desc: "交通機関：谈论回家路线、交通工具和到家时间。" }
+        }
+      },
+      lesson7: {
+        number: "1-10",
+        label: "数字 1-10",
+        title: "一から十まで",
+        titleHtml: "<ruby><rb>一</rb><rt>いち</rt></ruby>から<ruby><rb>十</rb><rt>じゅう</rt></ruby>まで",
+        eyebrow: "数字基础 · 1 到 10",
+        sentences: lesson7Sentences,
+        groups: {
+          patterns: { label: "数字 1-5", desc: "点击卡片，听一到五的真人日语发音。" },
+          dialogues: { label: "数字 6-10", desc: "继续学习六到十的读法与罗马音。" },
+          story: { label: "连读练习", desc: "跟随原声，从一连续数到十。" }
+        }
+      }
+    };
+
+    const pageParams = new URLSearchParams(location.search);
+    const requestedLesson = window.__initialLesson || pageParams.get("lesson");
+    const requestedGroup = window.__initialGroup || pageParams.get("group");
+    const state = {
+      lesson: lessons[requestedLesson] ? requestedLesson : "lesson1",
+      group: ["story", "dialogues", "patterns"].includes(requestedGroup) ? requestedGroup : "story",
+      rate: 1,
+      showTranslation: typeof window.__initialTranslation === "boolean"
+        ? window.__initialTranslation
+        : pageParams.get("translation") !== "hide",
+      brainwashMode: typeof window.__initialBrainwash === "boolean"
+        ? window.__initialBrainwash
+        : false,
+      selectedId: null
+    };
+
+    const lessonList = document.getElementById("lessonList");
+    const navList = document.getElementById("navList");
+    const list = document.getElementById("sentenceList");
+    const detailPanel = document.getElementById("detailPanel");
+    const detailBackdrop = document.getElementById("detailBackdrop");
+    const detailContent = document.getElementById("detailContent");
+    const placeholder = document.getElementById("panelPlaceholder");
+    const wordNoteEditor = document.getElementById("wordNoteEditor");
+    const wordNoteInput = document.getElementById("wordNoteInput");
+    const wordNoteStatus = document.getElementById("wordNoteStatus");
+    const wordNoteStorageKey = "japaneseLessonWordNotes:v1";
+    let activeWordNoteKey = null;
+    let wordNotes = {};
+    try {
+      wordNotes = JSON.parse(localStorage.getItem(wordNoteStorageKey) || "{}");
+    } catch (_error) {
+      wordNotes = {};
+    }
+    const saveWordNotes = () => {
+      try {
+        localStorage.setItem(wordNoteStorageKey, JSON.stringify(wordNotes));
+        wordNoteStatus.textContent = "已保存";
+      } catch (_error) {
+        wordNoteStatus.textContent = "保存失败";
+      }
+    };
+    wordNoteInput.addEventListener("input", () => {
+      if (!activeWordNoteKey) return;
+      const value = wordNoteInput.value.trim();
+      if (value) wordNotes[activeWordNoteKey] = wordNoteInput.value;
+      else delete wordNotes[activeWordNoteKey];
+      saveWordNotes();
+    });
+    const closeDetailPanel = () => {
+      detailPanel.classList.remove("open");
+      detailBackdrop.classList.remove("open");
+    };
+
+    const activeLesson = () => lessons[state.lesson];
+    const activeSentences = () => activeLesson().sentences;
+    const activeGroups = () => activeLesson().groups;
+
+    function buildLessonList() {
+      lessonList.innerHTML = "";
+      Object.entries(lessons).forEach(([key, lesson]) => {
+        const button = document.createElement("button");
+        button.className = `lesson-button${state.lesson === key ? " active" : ""}`;
+        button.textContent = lesson.number;
+        button.title = `${lesson.label} · ${lesson.title}`;
+        button.setAttribute("aria-label", `${lesson.label} · ${lesson.title}`);
+        button.addEventListener("click", () => switchLesson(key));
+        lessonList.appendChild(button);
+      });
+    }
+
+    function switchLesson(key) {
+      if (!lessons[key] || state.lesson === key) return;
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      state.lesson = key;
+      state.group = "story";
+      state.selectedId = null;
+      closeDetailPanel();
+      applyLessonMeta();
+      buildLessonList();
+      buildNav();
+      renderSentences();
+    }
+
+    function applyLessonMeta() {
+      const lesson = activeLesson();
+      document.title = `${lesson.label} · ${lesson.title}`;
+      document.getElementById("eyebrow").textContent = lesson.eyebrow;
+      document.getElementById("lessonTitle").innerHTML = lesson.titleHtml;
+    }
+
+    function buildNav() {
+      const sentences = activeSentences();
+      const groups = activeGroups();
+      navList.innerHTML = "";
+      ["story", "dialogues", "patterns"].forEach(key => {
+        const count = sentences.filter(s => s.group === key).length;
+        const button = document.createElement("button");
+        button.className = `nav-button${state.group === key ? " active" : ""}`;
+        button.innerHTML = `<span>${groups[key].label}</span><span class="nav-count">${count}</span>`;
+        button.addEventListener("click", () => {
+          state.group = key;
+          buildNav();
+          renderSentences();
+        });
+        navList.appendChild(button);
+      });
+    }
+
+    function sectionSentences() {
+      const sentences = activeSentences();
+      return sentences.filter(s => s.group === state.group);
+    }
+
+    function renderSentences() {
+      const groups = activeGroups();
+      const meta = groups[state.group];
+      list.classList.toggle("translations-hidden", !state.showTranslation);
+      document.getElementById("sectionTitle").textContent = meta.label;
+      document.getElementById("sectionDesc").textContent = meta.desc;
+      const data = sectionSentences();
+      list.innerHTML = "";
+
+      if (!data.length) {
+        list.innerHTML = `<div class="empty-state">没有找到匹配内容</div>`;
+        return;
+      }
+
+      data.forEach((sentence, index) => {
+        const card = document.createElement("article");
+        card.className = `sentence-card${state.selectedId === sentence.id ? " selected" : ""}`;
+        card.tabIndex = 0;
+        card.dataset.id = sentence.id;
+
+        const content = renderParts(sentence.parts);
+
+        card.innerHTML = `
+          <button class="sentence-index" aria-label="查看第 ${String(index + 1).padStart(2, "0")} 句详情" title="查看详情">${String(index + 1).padStart(2, "0")}</button>
+          <div>
+            ${sentence.speaker ? `<div class="speaker">${renderSpeaker(sentence.speaker)}</div>` : ""}
+            <div class="japanese">${content}</div>
+            <div class="translation-preview">${sentence.meaning}</div>
+          </div>`;
+
+        card.addEventListener("click", event => {
+          if (event.target.closest(".word") || event.target.closest(".sentence-index")) return;
+          speak(sentence.text, sentence.audio);
+        });
+        card.addEventListener("keydown", event => {
+          if ((event.key === "Enter" || event.key === " ") && event.target === card) {
+            event.preventDefault();
+            speak(sentence.text, sentence.audio);
+          }
+        });
+        card.querySelectorAll(".word").forEach(button => {
+          button.addEventListener("click", event => {
+            event.stopPropagation();
+            showWord(JSON.parse(decodeURIComponent(button.dataset.word)));
+          });
+        });
+        card.querySelector(".sentence-index").addEventListener("click", event => {
+          event.stopPropagation();
+          showSentence(sentence);
+        });
+        list.appendChild(card);
+      });
+    }
+
+    function openDetail(data, type) {
+      placeholder.hidden = true;
+      detailContent.hidden = false;
+      document.getElementById("detailType").textContent = type;
+      document.getElementById("detailJp").innerHTML = data.parts
+        ? data.parts.map(part => part.text || `${renderWordText(part.word)}${part.suffix || ""}`).join("")
+        : renderWordText(data);
+      document.getElementById("detailReading").textContent = data.reading;
+      document.getElementById("detailRomaji").textContent = data.romaji;
+      document.getElementById("detailMeaning").textContent = data.meaning;
+      const note = document.getElementById("detailNote");
+      note.hidden = !data.note;
+      note.textContent = data.note || "";
+      const speakButton = document.getElementById("speakDetail");
+      const isSentence = type === "整句";
+      speakButton.hidden = !isSentence;
+      speakButton.onclick = isSentence ? () => speak(data.text, data.audio) : null;
+      activeWordNoteKey = isSentence ? null : `${state.lesson}:${data.key || `${data.text}:${data.reading}`}`;
+      wordNoteEditor.hidden = isSentence;
+      wordNoteInput.value = activeWordNoteKey ? wordNotes[activeWordNoteKey] || "" : "";
+      wordNoteStatus.textContent = "";
+      detailPanel.classList.add("open");
+      detailBackdrop.classList.add("open");
+    }
+
+    function showSentence(sentence) {
+      state.selectedId = sentence.id;
+      renderSentences();
+      openDetail(sentence, "整句");
+    }
+
+    function showWord(word) {
+      state.selectedId = null;
+      renderSentences();
+      openDetail(word, "单词 / 表达");
+    }
+
+    let currentAudio = null;
+    let playbackRun = 0;
+    function speak(_text, audioSrc) {
+      const run = ++playbackRun;
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+      if (!audioSrc) return;
+      const repeatCount = state.brainwashMode ? 5 : 1;
+      let playCount = 0;
+      const alternateAudioSrc = audioSrc.startsWith("./assets/")
+        ? audioSrc.replace("./assets/", "./")
+        : audioSrc.replace("./audio/", "./assets/audio/");
+      const audioSources = [...new Set([audioSrc, alternateAudioSrc])];
+      let sourceIndex = 0;
+      currentAudio = new Audio(audioSources[sourceIndex]);
+      currentAudio.playbackRate = state.rate;
+      currentAudio.preservesPitch = true;
+      currentAudio.addEventListener("error", () => {
+        if (run !== playbackRun || sourceIndex >= audioSources.length - 1) return;
+        sourceIndex += 1;
+        currentAudio.src = audioSources[sourceIndex];
+        playCount = 0;
+        playOnce();
+      });
+      const playOnce = () => {
+        if (run !== playbackRun || !currentAudio) return;
+        currentAudio.currentTime = 0;
+        playCount += 1;
+        currentAudio.play().catch(() => {});
+      };
+      currentAudio.addEventListener("ended", () => {
+        if (run !== playbackRun) return;
+        if (playCount < repeatCount) playOnce();
+        else currentAudio = null;
+      });
+      playOnce();
+    }
+
+    const translationToggle = document.getElementById("translationToggle");
+    const brainwashToggle = document.getElementById("brainwashToggle");
+    translationToggle.setAttribute("aria-checked", String(state.showTranslation));
+    brainwashToggle.setAttribute("aria-checked", String(state.brainwashMode));
+    translationToggle.addEventListener("click", () => {
+      state.showTranslation = !state.showTranslation;
+      translationToggle.setAttribute("aria-checked", String(state.showTranslation));
+      list.classList.toggle("translations-hidden", !state.showTranslation);
+    });
+    brainwashToggle.addEventListener("click", () => {
+      state.brainwashMode = !state.brainwashMode;
+      brainwashToggle.setAttribute("aria-checked", String(state.brainwashMode));
+    });
+
+    const pinButton = document.getElementById("pinWindow");
+    const isPinnedView = window.__pinnedView === true || pageParams.get("pip") === "1";
+    let pinnedWindow = null;
+    const setPinButton = (symbol, label) => {
+      pinButton.textContent = symbol;
+      pinButton.title = label;
+      pinButton.setAttribute("aria-label", label);
+    };
+
+    if (isPinnedView) {
+      setPinButton("×", "关闭置顶窗口");
+      pinButton.addEventListener("click", () => {
+        if (window.parent !== window) window.parent.close();
+        else window.close();
+      });
+    } else if (!("documentPictureInPicture" in window)) {
+      setPinButton("!", "当前浏览器不支持置顶窗口");
+      pinButton.disabled = true;
+    } else {
+      pinButton.addEventListener("click", async () => {
+        if (pinnedWindow && !pinnedWindow.closed) {
+          pinnedWindow.focus();
+          return;
+        }
+
+        pinButton.disabled = true;
+        setPinButton("…", "正在打开置顶窗口");
+        try {
+          pinnedWindow = await documentPictureInPicture.requestWindow({
+            width: Math.min(720, Math.max(420, innerWidth)),
+            height: Math.min(820, Math.max(560, innerHeight))
+          });
+
+          const pinnedDocument = pinnedWindow.document;
+          pinnedDocument.title = `${activeLesson().label} · ${activeLesson().title}`;
+          pinnedDocument.body.style.margin = "0";
+          pinnedDocument.body.style.overflow = "hidden";
+
+          const frame = pinnedDocument.createElement("iframe");
+          const baseUrl = new URL(".", location.href).href;
+          const pinnedState = `<script>window.__pinnedView=true;window.__initialLesson=${JSON.stringify(state.lesson)};window.__initialGroup=${JSON.stringify(state.group)};window.__initialTranslation=${JSON.stringify(state.showTranslation)};window.__initialBrainwash=${JSON.stringify(state.brainwashMode)};<\/script>`;
+          frame.srcdoc = document.documentElement.outerHTML.replace(
+            "<head>",
+            `<head><base href="${baseUrl}">${pinnedState}`
+          );
+          frame.allow = "autoplay";
+          frame.title = "日语互动学习置顶窗口";
+          frame.style.cssText = "display:block;width:100vw;height:100vh;border:0;background:#f6f1e5";
+          pinnedDocument.body.appendChild(frame);
+
+          setPinButton("↗", "打开置顶窗口");
+          pinButton.disabled = false;
+          pinnedWindow.addEventListener("pagehide", () => {
+            pinnedWindow = null;
+          }, { once: true });
+        } catch (error) {
+          console.error("无法打开置顶窗口", error);
+          setPinButton("!", "置顶窗口打开失败");
+          pinButton.disabled = false;
+        }
+      });
+    }
+
+    detailBackdrop.addEventListener("click", closeDetailPanel);
+    document.getElementById("closeDetail").addEventListener("click", closeDetailPanel);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && detailPanel.classList.contains("open")) closeDetailPanel();
+    });
+    applyLessonMeta();
+    buildLessonList();
+    buildNav();
+    renderSentences();
+  </script>
+</body>
+</html>
