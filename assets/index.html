@@ -379,7 +379,9 @@
       font-size: 21px;
       line-height: 2.05;
     }
-    .sentence-card[data-id="l7-sequence"] .japanese {
+    .sentence-card[data-id="l7-sequence"] .japanese,
+    .sentence-card[data-id="l7-hundreds-thousands"] .japanese,
+    .sentence-card[data-id="l7-large-numbers"] .japanese {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
@@ -424,6 +426,11 @@
       border-bottom-color: var(--audio);
       background: var(--audio-soft);
     }
+    .word.number-focus.has-audio {
+      color: #c64b38;
+      border-bottom-color: #c64b38;
+    }
+    .word.number-focus.has-audio rt { color: #c64b38; }
     .translation-preview { margin-top: 3px; color: var(--muted); font-size: 13px; }
     .sentence-list.translations-hidden .translation-preview {
       visibility: hidden;
@@ -927,7 +934,33 @@
       l7_nana: W("七", "なな", "nana", "七；数字 7", "数数时通常读「なな」。"),
       l7_hachi: W("八", "はち", "hachi", "八；数字 8"),
       l7_kyuu: W("九", "きゅう", "kyū", "九；数字 9", "数数时通常读「きゅう」。"),
-      l7_juu: W("十", "じゅう", "jū", "十；数字 10")
+      l7_juu: W("十", "じゅう", "jū", "十；数字 10"),
+      l7_hyaku: W("百", "ひゃく", "hyaku", "一百；100"),
+      l7_nihyaku: W("二百", "にひゃく", "nihyaku", "二百；200"),
+      l7_sanbyaku: W("三百", "さんびゃく", "sanbyaku", "三百；300", "重点音变：「百」在三百中读「びゃく」。"),
+      l7_yonhyaku: W("四百", "よんひゃく", "yonhyaku", "四百；400"),
+      l7_gohyaku: W("五百", "ごひゃく", "gohyaku", "五百；500"),
+      l7_roppyaku: W("六百", "ろっぴゃく", "roppyaku", "六百；600", "重点音变：「六」促音化，「百」读「ぴゃく」。"),
+      l7_nanahyaku: W("七百", "ななひゃく", "nanahyaku", "七百；700"),
+      l7_happyaku: W("八百", "はっぴゃく", "happyaku", "八百；800", "重点音变：「八」促音化，「百」读「ぴゃく」。"),
+      l7_kyuuhyaku: W("九百", "きゅうひゃく", "kyūhyaku", "九百；900"),
+      l7_sen: W("千", "せん", "sen", "一千；1,000"),
+      l7_nisen: W("二千", "にせん", "nisen", "二千；2,000"),
+      l7_sanzen: W("三千", "さんぜん", "sanzen", "三千；3,000", "重点音变：「千」在三千中读「ぜん」。"),
+      l7_yonsen: W("四千", "よんせん", "yonsen", "四千；4,000"),
+      l7_gosen: W("五千", "ごせん", "gosen", "五千；5,000"),
+      l7_rokusen: W("六千", "ろくせん", "rokusen", "六千；6,000"),
+      l7_nanasen: W("七千", "ななせん", "nanasen", "七千；7,000"),
+      l7_hassen: W("八千", "はっせん", "hassen", "八千；8,000", "重点音变：「八」促音化，读「はっせん」。"),
+      l7_kyuusen: W("九千", "きゅうせん", "kyūsen", "九千；9,000"),
+      l7_ichiman: W("一万", "いちまん", "ichiman", "一万；10,000", "日语以「万」为四位一级的计数单位。"),
+      l7_juuman: W("十万", "じゅうまん", "jūman", "十万；100,000"),
+      l7_hyakuman: W("百万", "ひゃくまん", "hyakuman", "一百万；1,000,000"),
+      l7_issenman: W("一千万", "いっせんまん", "issenman", "一千万；10,000,000", "重点音变：「一千」在这里读「いっせん」。"),
+      l7_ichioku: W("一億", "いちおく", "ichioku", "一亿；100,000,000", "「億」读「おく」。"),
+      l7_kyuusenni: W("九千二", "きゅうせんに", "kyūsen ni", "九千零二；9,002"),
+      l7_kyuusennijuu: W("九千二十", "きゅうせんにじゅう", "kyūsen nijū", "九千零二十；9,020"),
+      l7_kyuusennihyaku: W("九千二百", "きゅうせんにひゃく", "kyūsen nihyaku", "九千二百；9,200")
     };
     Object.assign(words, {
       l3_depaato: W("デパート", "でぱーと", "depāto", "百货商店"),
@@ -3009,10 +3042,42 @@
       l7_nana: "l7-7",
       l7_hachi: "l7-8",
       l7_kyuu: "l7-9",
-      l7_juu: "l7-10"
+      l7_juu: "l7-10",
+      l7_hyaku: "l7-100",
+      l7_nihyaku: "l7-200",
+      l7_sanbyaku: "l7-300",
+      l7_yonhyaku: "l7-400",
+      l7_gohyaku: "l7-500",
+      l7_roppyaku: "l7-600",
+      l7_nanahyaku: "l7-700",
+      l7_happyaku: "l7-800",
+      l7_kyuuhyaku: "l7-900",
+      l7_sen: "l7-1000",
+      l7_nisen: "l7-2000",
+      l7_sanzen: "l7-3000",
+      l7_yonsen: "l7-4000",
+      l7_gosen: "l7-5000",
+      l7_rokusen: "l7-6000",
+      l7_nanasen: "l7-7000",
+      l7_hassen: "l7-8000",
+      l7_kyuusen: "l7-9000",
+      l7_ichiman: "l7-10000",
+      l7_juuman: "l7-100000",
+      l7_hyakuman: "l7-1000000",
+      l7_issenman: "l7-10000000",
+      l7_ichioku: "l7-100000000",
+      l7_kyuusenni: "l7-9002",
+      l7_kyuusennijuu: "l7-9020",
+      l7_kyuusennihyaku: "l7-9200"
     };
     Object.entries(numberWordAudioIds).forEach(([wordKey, audioId]) => {
       words[wordKey].audio = `${sentenceAudioBase}/${audioId}.mp3`;
+    });
+    [
+      "l7_sanbyaku", "l7_roppyaku", "l7_happyaku", "l7_sanzen",
+      "l7_hassen", "l7_ichiman", "l7_issenman", "l7_ichioku"
+    ].forEach(wordKey => {
+      words[wordKey].emphasis = true;
     });
     const S = (id, group, text, reading, romaji, meaning, parts, extra = {}) => ({
       id, group, text, reading, romaji, meaning, parts,
@@ -3055,10 +3120,11 @@
     const renderSpeaker = speaker => speakerReadings[speaker]
       ? `<ruby><rb>${speaker}</rb><rt>${speakerReadings[speaker]}</rt></ruby>`
       : speaker;
-    const renderParts = parts => parts.map(part => {
-      if (part.text) return part.text;
+const renderParts = parts => parts.map(part => {
+      if (!part.word) return part.text || "";
       const hasAudio = Boolean(part.word.audio);
-      return `<button class="word${hasAudio ? " has-audio" : ""}"${hasAudio ? ' title="点击发音"' : ""} data-word='${encodeURIComponent(JSON.stringify(part.word))}'>${renderWordText(part.word)}</button>${part.suffix || ""}`;
+      const isEmphasis = Boolean(part.word.emphasis);
+      return `<button class="word${hasAudio ? " has-audio" : ""}${isEmphasis ? " number-focus" : ""}"${hasAudio ? ' title="点击发音"' : ""} data-word='${encodeURIComponent(JSON.stringify(part.word))}'>${renderWordText(part.word)}</button>${part.suffix || ""}`;
     }).join("");
 
     const lesson2Sentences = [
@@ -3243,27 +3309,46 @@
     ];
 
     const numberSentences = [
-      S("l7-1", "patterns", "一", "いち", "ichi", "一（1）", [p("l7_ichi")]),
-      S("l7-2", "patterns", "二", "に", "ni", "二（2）", [p("l7_ni")]),
-      S("l7-3", "patterns", "三", "さん", "san", "三（3）", [p("l7_san")]),
-      S("l7-4", "patterns", "四", "よん", "yon", "四（4）", [p("l7_yon")]),
-      S("l7-5", "patterns", "五", "ご", "go", "五（5）", [p("l7_go")]),
-      S("l7-6", "dialogues", "六", "ろく", "roku", "六（6）", [p("l7_roku")]),
-      S("l7-7", "dialogues", "七", "なな", "nana", "七（7）", [p("l7_nana")]),
-      S("l7-8", "dialogues", "八", "はち", "hachi", "八（8）", [p("l7_hachi")]),
-      S("l7-9", "dialogues", "九", "きゅう", "kyū", "九（9）", [p("l7_kyuu")]),
-      S("l7-10", "dialogues", "十", "じゅう", "jū", "十（10）", [p("l7_juu")]),
       S(
         "l7-sequence",
         "story",
         "一、二、三、四、五、六、七、八、九、十。",
         "いち、に、さん、よん、ご、ろく、なな、はち、きゅう、じゅう。",
         "Ichi, ni, san, yon, go, roku, nana, hachi, kyū, jū.",
-        "从一数到十。",
+        "数字 1–10。",
         [
           p("l7_ichi", "、"), p("l7_ni", "、"), p("l7_san", "、"), p("l7_yon", "、"),
           p("l7_go", "、"), p("l7_roku", "、"), p("l7_nana", "、"), p("l7_hachi", "、"),
           p("l7_kyuu", "、"), p("l7_juu", "。")
+        ]
+      ),
+      S(
+        "l7-hundreds-thousands",
+        "story",
+        "百、二百、三百、四百、五百、六百、七百、八百、九百、千、二千、三千、四千、五千、六千、七千、八千、九千。",
+        "ひゃく、にひゃく、さんびゃく、よんひゃく、ごひゃく、ろっぴゃく、ななひゃく、はっぴゃく、きゅうひゃく、せん、にせん、さんぜん、よんせん、ごせん、ろくせん、ななせん、はっせん、きゅうせん。",
+        "Hyaku, nihyaku, sanbyaku, yonhyaku, gohyaku, roppyaku, nanahyaku, happyaku, kyūhyaku, sen, nisen, sanzen, yonsen, gosen, rokusen, nanasen, hassen, kyūsen.",
+        "百与千。",
+        [
+          p("l7_hyaku", "、"), p("l7_nihyaku", "、"), p("l7_sanbyaku", "、"),
+          p("l7_yonhyaku", "、"), p("l7_gohyaku", "、"), p("l7_roppyaku", "、"),
+          p("l7_nanahyaku", "、"), p("l7_happyaku", "、"), p("l7_kyuuhyaku", "、"),
+          p("l7_sen", "、"), p("l7_nisen", "、"), p("l7_sanzen", "、"),
+          p("l7_yonsen", "、"), p("l7_gosen", "、"), p("l7_rokusen", "、"),
+          p("l7_nanasen", "、"), p("l7_hassen", "、"), p("l7_kyuusen", "。")
+        ]
+      ),
+      S(
+        "l7-large-numbers",
+        "story",
+        "一万、十万、百万、一千万、一億、九千二、九千二十、九千二百。",
+        "いちまん、じゅうまん、ひゃくまん、いっせんまん、いちおく、きゅうせんに、きゅうせんにじゅう、きゅうせんにひゃく。",
+        "Ichiman, jūman, hyakuman, issenman, ichioku, kyūsen ni, kyūsen nijū, kyūsen nihyaku.",
+        "万・億与组合数。",
+        [
+          p("l7_ichiman", "、"), p("l7_juuman", "、"), p("l7_hyakuman", "、"),
+          p("l7_issenman", "、"), p("l7_ichioku", "、"), p("l7_kyuusenni", "、"),
+          p("l7_kyuusennijuu", "、"), p("l7_kyuusennihyaku", "。")
         ]
       )
     ];
@@ -3984,14 +4069,14 @@
       numbers: {
         number: "1-10",
         label: "数字 1-10",
-        title: "一から十まで",
-        titleHtml: "<ruby><rb>一</rb><rt>いち</rt></ruby>から<ruby><rb>十</rb><rt>じゅう</rt></ruby>まで",
-        eyebrow: "数字基础 · 1 到 10",
+        title: "一から億まで",
+        titleHtml: "<ruby><rb>一</rb><rt>いち</rt></ruby>から<ruby><rb>億</rb><rt>おく</rt></ruby>まで",
+        eyebrow: "数字扩展 · 1 到 1 亿",
         sentences: numberSentences,
+        defaultGroup: "story",
+        groupOrder: ["story"],
         groups: {
-          patterns: { label: "数字 1-5", desc: "点击卡片，听一到五的真人日语发音。" },
-          dialogues: { label: "数字 6-10", desc: "继续学习六到十的读法与罗马音。" },
-          story: { label: "连读练习", desc: "跟随原声，从一连续数到十。" }
+          story: { label: "数字读音", desc: "三组连续读音合并展示；红色内容是需要重点记忆的音变。" }
         }
       },
       lesson7: {
@@ -4233,9 +4318,13 @@
     const pageParams = new URLSearchParams(location.search);
     const requestedLesson = window.__initialLesson || pageParams.get("lesson");
     const requestedGroup = window.__initialGroup || pageParams.get("group");
+    const initialLessonKey = lessons[requestedLesson] ? requestedLesson : "lesson1";
+    const initialGroupOrder = lessons[initialLessonKey].groupOrder || ["story", "dialogues", "patterns"];
     const state = {
-      lesson: lessons[requestedLesson] ? requestedLesson : "lesson1",
-      group: ["story", "dialogues", "patterns"].includes(requestedGroup) ? requestedGroup : "story",
+      lesson: initialLessonKey,
+      group: initialGroupOrder.includes(requestedGroup)
+        ? requestedGroup
+        : (lessons[initialLessonKey].defaultGroup || "story"),
       rate: 1,
       showTranslation: typeof window.__initialTranslation === "boolean"
         ? window.__initialTranslation
@@ -4370,7 +4459,7 @@
         currentAudio.currentTime = 0;
       }
       state.lesson = key;
-      state.group = "story";
+      state.group = lessons[key].defaultGroup || "story";
       state.selectedId = null;
       closeDetailPanel();
       applyLessonMeta();
@@ -4395,7 +4484,8 @@
       const sentences = activeSentences();
       const groups = activeGroups();
       navList.innerHTML = "";
-      ["story", "dialogues", "patterns"].forEach(key => {
+      const groupOrder = activeLesson().groupOrder || ["story", "dialogues", "patterns"];
+      groupOrder.forEach(key => {
         const count = sentences.filter(s => s.group === key).length;
         const button = document.createElement("button");
         button.className = `nav-button${state.group === key ? " active" : ""}`;
@@ -4431,7 +4521,7 @@
       data.forEach(sentence => preloadAudio(sentence.audio));
       data.forEach((sentence, index) => {
         const card = document.createElement("article");
-        card.className = `sentence-card${state.selectedId === sentence.id ? " selected" : ""}`;
+        card.className = `sentence-card${state.selectedId === sentence.id ? " selected" : ""}${sentence.emphasis ? " number-emphasis" : ""}`;
         card.tabIndex = 0;
         card.dataset.id = sentence.id;
 
