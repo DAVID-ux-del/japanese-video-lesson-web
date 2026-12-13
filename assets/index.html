@@ -381,7 +381,8 @@
     }
     .sentence-card[data-id="l7-sequence"] .japanese,
     .sentence-card[data-id="l7-hundreds-thousands"] .japanese,
-    .sentence-card[data-id="l7-large-numbers"] .japanese {
+    .sentence-card[data-id="l7-large-numbers"] .japanese,
+    .sentence-card[data-id="l7-weekdays"] .japanese {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
@@ -960,7 +961,14 @@
       l7_ichioku: W("一億", "いちおく", "ichioku", "一亿；100,000,000", "「億」读「おく」。"),
       l7_kyuusenni: W("九千二", "きゅうせんに", "kyūsen ni", "九千零二；9,002"),
       l7_kyuusennijuu: W("九千二十", "きゅうせんにじゅう", "kyūsen nijū", "九千零二十；9,020"),
-      l7_kyuusennihyaku: W("九千二百", "きゅうせんにひゃく", "kyūsen nihyaku", "九千二百；9,200")
+      l7_kyuusennihyaku: W("九千二百", "きゅうせんにひゃく", "kyūsen nihyaku", "九千二百；9,200"),
+      l7_getsuyoubi: W("月曜日", "げつようび", "getsuyōbi", "星期一；周一"),
+      l7_kayoubi: W("火曜日", "かようび", "kayōbi", "星期二；周二"),
+      l7_suiyoubi: W("水曜日", "すいようび", "suiyōbi", "星期三；周三"),
+      l7_mokuyoubi: W("木曜日", "もくようび", "mokuyōbi", "星期四；周四"),
+      l7_kinyoubi: W("金曜日", "きんようび", "kin'yōbi", "星期五；周五"),
+      l7_doyoubi: W("土曜日", "どようび", "doyōbi", "星期六；周六"),
+      l7_nichiyoubi: W("日曜日", "にちようび", "nichiyōbi", "星期日；周日")
     };
     Object.assign(words, {
       l3_depaato: W("デパート", "でぱーと", "depāto", "百货商店"),
@@ -3068,7 +3076,14 @@
       l7_ichioku: "l7-100000000",
       l7_kyuusenni: "l7-9002",
       l7_kyuusennijuu: "l7-9020",
-      l7_kyuusennihyaku: "l7-9200"
+      l7_kyuusennihyaku: "l7-9200",
+      l7_getsuyoubi: "l7-monday",
+      l7_kayoubi: "l7-tuesday",
+      l7_suiyoubi: "l7-wednesday",
+      l7_mokuyoubi: "l7-thursday",
+      l7_kinyoubi: "l7-friday",
+      l7_doyoubi: "l7-saturday",
+      l7_nichiyoubi: "l7-sunday"
     };
     Object.entries(numberWordAudioIds).forEach(([wordKey, audioId]) => {
       words[wordKey].audio = `${sentenceAudioBase}/${audioId}.mp3`;
@@ -3124,7 +3139,8 @@ const renderParts = parts => parts.map(part => {
       if (!part.word) return part.text || "";
       const hasAudio = Boolean(part.word.audio);
       const isEmphasis = Boolean(part.word.emphasis);
-      return `<button class="word${hasAudio ? " has-audio" : ""}${isEmphasis ? " number-focus" : ""}"${hasAudio ? ' title="点击发音"' : ""} data-word='${encodeURIComponent(JSON.stringify(part.word))}'>${renderWordText(part.word)}</button>${part.suffix || ""}`;
+      const encodedWord = encodeURIComponent(JSON.stringify(part.word)).replace(/'/g, "%27");
+      return `<button class="word${hasAudio ? " has-audio" : ""}${isEmphasis ? " number-focus" : ""}"${hasAudio ? ' title="点击发音"' : ""} data-word='${encodedWord}'>${renderWordText(part.word)}</button>${part.suffix || ""}`;
     }).join("");
 
     const lesson2Sentences = [
@@ -3349,6 +3365,19 @@ const renderParts = parts => parts.map(part => {
           p("l7_ichiman", "、"), p("l7_juuman", "、"), p("l7_hyakuman", "、"),
           p("l7_issenman", "、"), p("l7_ichioku", "、"), p("l7_kyuusenni", "、"),
           p("l7_kyuusennijuu", "、"), p("l7_kyuusennihyaku", "。")
+        ]
+      ),
+      S(
+        "l7-weekdays",
+        "story",
+        "月曜日、火曜日、水曜日、木曜日、金曜日、土曜日、日曜日。",
+        "げつようび、かようび、すいようび、もくようび、きんようび、どようび、にちようび。",
+        "Getsuyōbi, kayōbi, suiyōbi, mokuyōbi, kin'yōbi, doyōbi, nichiyōbi.",
+        "星期一到星期日。",
+        [
+          p("l7_getsuyoubi", "、"), p("l7_kayoubi", "、"), p("l7_suiyoubi", "、"),
+          p("l7_mokuyoubi", "、"), p("l7_kinyoubi", "、"), p("l7_doyoubi", "、"),
+          p("l7_nichiyoubi", "。")
         ]
       )
     ];
@@ -4076,7 +4105,7 @@ const renderParts = parts => parts.map(part => {
         defaultGroup: "story",
         groupOrder: ["story"],
         groups: {
-          story: { label: "数字读音", desc: "三组连续读音合并展示；红色内容是需要重点记忆的音变。" }
+          story: { label: "数字读音", desc: "数字与星期连续读音合并展示；红色内容是需要重点记忆的音变。" }
         }
       },
       lesson7: {
@@ -4612,7 +4641,9 @@ const renderParts = parts => parts.map(part => {
       const boundWordAudio = [...new Set(
         Object.values(words).map(word => word.audio).filter(Boolean)
       )];
-      boundWordAudio.forEach(preloadAudio);
+      boundWordAudio.forEach((audioSrc, index) => {
+        window.setTimeout(() => preloadAudio(audioSrc), 250 + index * 120);
+      });
     }, { once: true });
 
     let currentAudio = null;
@@ -4631,7 +4662,13 @@ const renderParts = parts => parts.map(part => {
         : audioSrc.replace("./audio/", "./assets/audio/");
       const audioSources = [...new Set([audioSrc, alternateAudioSrc])];
       let sourceIndex = 0;
-      currentAudio = audioCache.get(audioSrc) || new Audio(audioSources[sourceIndex]);
+      const cachedAudio = audioCache.get(audioSrc);
+      currentAudio = cachedAudio && cachedAudio.readyState > 0
+        ? cachedAudio
+        : new Audio(audioSources[sourceIndex]);
+      audioCache.set(audioSrc, currentAudio);
+      currentAudio.preload = "auto";
+      if (currentAudio.readyState === 0) currentAudio.load();
       currentAudio.playbackRate = state.rate;
       currentAudio.preservesPitch = true;
       currentAudio.addEventListener("error", () => {
