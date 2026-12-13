@@ -1632,6 +1632,7 @@
         return;
       }
 
+      data.forEach(sentence => preloadAudio(sentence.audio));
       data.forEach((sentence, index) => {
         const card = document.createElement("article");
         card.className = `sentence-card${state.selectedId === sentence.id ? " selected" : ""}`;
@@ -1713,6 +1714,21 @@
       openDetail(word, "单词 / 表达");
     }
 
+    const audioCache = new Map();
+    const preloadAudio = audioSrc => {
+      if (!audioSrc || audioCache.has(audioSrc)) return;
+      const audio = new Audio(audioSrc);
+      audio.preload = "auto";
+      audio.load();
+      audioCache.set(audioSrc, audio);
+    };
+    window.addEventListener("load", () => {
+      const boundWordAudio = [...new Set(
+        Object.values(words).map(word => word.audio).filter(Boolean)
+      )];
+      boundWordAudio.forEach(preloadAudio);
+    }, { once: true });
+
     let currentAudio = null;
     let playbackRun = 0;
     function speak(_text, audioSrc) {
@@ -1729,7 +1745,7 @@
         : audioSrc.replace("./audio/", "./assets/audio/");
       const audioSources = [...new Set([audioSrc, alternateAudioSrc])];
       let sourceIndex = 0;
-      currentAudio = new Audio(audioSources[sourceIndex]);
+      currentAudio = audioCache.get(audioSrc) || new Audio(audioSources[sourceIndex]);
       currentAudio.playbackRate = state.rate;
       currentAudio.preservesPitch = true;
       currentAudio.addEventListener("error", () => {
